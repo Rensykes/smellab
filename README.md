@@ -62,12 +62,12 @@ Per i link interni usa sempre `pageUrl()`: aggiunge lingua e sottocartella giust
 
 Ogni push su `main` controlla il codice, genera il sito e lo pubblica su GitHub Pages (`.github/workflows/deploy.yml`). Le pull request vengono solo controllate.
 
-Per usare un dominio proprio:
+Il sito è su <https://smellab.bytebakehouseinc.xyz>. Per cambiare dominio:
 
 1. Dal gestore del dominio crea un record `CNAME` dal sottodominio a `rensykes.github.io`. Su Cloudflare lascialo in modalità "DNS only", almeno finché GitHub non ha creato il certificato.
 2. Scrivi il dominio in **Settings → Pages → Custom domain**. Fallo dopo il punto 1: da quel momento l'indirizzo `github.io` rimanda al dominio.
-3. Rilancia il workflow da **Actions → Controlla e pubblica → Run workflow**: gli indirizzi si adattano da soli.
-4. Quando il certificato è pronto attiva **Enforce HTTPS**.
+3. Quando il certificato è pronto attiva **Enforce HTTPS**.
+4. Rilancia il workflow da **Actions → Controlla e pubblica → Run workflow**: gli indirizzi si adattano da soli.
 
 ## Fonti e licenze
 
