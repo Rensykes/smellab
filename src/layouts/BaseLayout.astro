@@ -1,0 +1,83 @@
+---
+/** Struttura comune a tutte le pagine: intestazione, menu, contenuto e piede. */
+import '../styles/global.css';
+import SiteFooter from '@components/layout/SiteFooter.astro';
+import SiteNav from '@components/layout/SiteNav.astro';
+import common from '@content/texts/common.json';
+import { DEFAULT_LANG, LANGUAGES, localize, pageUrl, publicUrl, type Lang } from '@i18n';
+
+interface Props {
+  lang: Lang;
+  /** Nome della pagina senza lingua, vuoto per la home. */
+  page?: string;
+  title?: string;
+  description?: string;
+  themeColor?: string;
+  /** Tiene la pagina fuori dai motori di ricerca. */
+  hidden?: boolean;
+}
+
+const { lang, page = '', themeColor = '#ffc793', hidden = false } = Astro.props;
+const text = localize(common, lang);
+const { title = text.title, description = text.description } = Astro.props;
+const absolute = (path: string) => new URL(path, Astro.site).href;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={absolute(pageUrl(lang, page))} />
+    <meta name="theme-color" content={themeColor} />
+    {hidden && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={absolute(pageUrl(lang, page))} />
+    {LANGUAGES.map((code) => (
+      <link rel="alternate" hreflang={code} href={absolute(pageUrl(code, page))} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={absolute(pageUrl(DEFAULT_LANG, page))} />
+    <link rel="icon" href={publicUrl('icon.svg')} type="image/svg+xml" />
+    <script is:inline>
+      // Prima di disegnare la pagina: le animazioni partono solo se la persona non le ha spente.
+      (() => {
+        let choice = null;
+        try {
+          choice = localStorage.getItem('smellab-motion');
+        } catch {}
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (choice === 'off' || (choice !== 'on' && reduced)) document.documentElement.classList.add('calm');
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      {text.skipToContent}
+    </a>
+    <SiteNav lang={lang} page={page} />
+    <main id="main">
+      <slot />
+    </main>
+    <SiteFooter lang={lang} />
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute;
+    left: -999px;
+    top: 8px;
+    z-index: 20;
+    padding: 12px 18px;
+    border-radius: 12px;
+    background: var(--ink);
+    color: #fff;
+  }
+  .skip:focus {
+    left: 12px;
+  }
+</style>

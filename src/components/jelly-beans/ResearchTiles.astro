@@ -1,0 +1,78 @@
+---
+import AstroCell from '@components/ui/AstroCell.astro';
+import texts from '@content/texts/jelly-beans.json';
+import { localize, type Lang } from '@i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { research: text } = localize(texts, Astro.props.lang);
+---
+
+<section class="section">
+  <div class="wrap">
+    <h2>{text.title}</h2>
+    <ul>
+      {text.topics.map((topic, index) => (
+        <li style={`background: ${topic.background}`}>
+          <div class="cell">
+            <AstroCell
+              color={topic.color}
+              tipColor={topic.tipColor}
+              seed={index + 2}
+              arms={7 + (index % 3)}
+              blinkDelay={-index * 0.83}
+            />
+          </div>
+          <h3>{topic.title}</h3>
+          <p>{topic.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  section {
+    background: #a5ecd0;
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 18px;
+    margin-top: 38px;
+  }
+  li {
+    grid-column: span 2;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 26px;
+    border-radius: 36px;
+    transition: transform 0.3s var(--bounce);
+  }
+  li:hover {
+    transform: rotate(-1.2deg) scale(1.015);
+  }
+  :global(.calm) li {
+    transition: none;
+  }
+  .cell {
+    width: 170px;
+    margin: -8px auto 4px;
+  }
+  /* I primi due temi sono in evidenza. */
+  li:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+  li:nth-child(-n + 2) .cell {
+    width: 220px;
+  }
+  @media (max-width: 860px) {
+    li,
+    li:nth-child(-n + 2) {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

@@ -1,0 +1,21 @@
+---
+/** Riquadro bianco per mettere in evidenza una parte di testo. */
+---
+
+<div class="callout">
+  <slot />
+</div>
+
+<style>
+  .callout {
+    margin-top: 48px;
+    padding: 30px 34px;
+    border-radius: 28px;
+    background: #fff;
+  }
+  @media (max-width: 860px) {
+    .callout {
+      padding: 24px 22px;
+    }
+  }
+</style>

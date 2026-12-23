@@ -1,0 +1,364 @@
+---
+/** L'epitelio olfattivo interattivo: si sceglie un naso, si conoscono le cellule, si manda un odore. */
+import Button from '@components/ui/Button.astro';
+import cellCounts from '@content/data/aqp4-cell-counts.json';
+import { links } from '@content/links';
+import texts from '@content/texts/epithelium.json';
+import common from '@content/texts/common.json';
+import { formatNumber, localize, type Lang } from '@i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+interface Bar {
+  name: string;
+  value: string;
+  percent: number;
+}
+
+const { lang } = Astro.props;
+const text = localize(texts, lang);
+const measured = localize(cellCounts, lang);
+const labels = text.counts;
+
+/** Barre di un naso. Per NPC1 l'articolo non dà densità confrontabili, quindi ci sono solo parole. */
+function barsFor(nose: string): Bar[] {
+  const response =
+    nose === 'healthy'
+      ? { name: labels.response, value: labels.fullResponse, percent: 100 }
+      : { name: labels.response, value: labels.halfResponse, percent: 50 };
+  if (nose === 'npc1') {
+    return [
+      { name: labels.neurons, value: labels.fewer, percent: 68 },
+      { name: labels.stem, value: labels.noChange, percent: 100 },
+      response,
+    ];
+  }
+  const condition = measured.conditions.findIndex(({ id }) => id === nose);
+  const cells = measured.groups.map(({ name, counts }) => {
+    const { mean } = counts[condition];
+    const percent = Math.round((mean / counts[0].mean) * 100);
+    const value =
+      nose === 'healthy'
+        ? `${formatNumber(mean, lang)} ${labels.cellsPerMm2}`
+        : `${100 - percent}% ${labels.fewer}`;
+    return { name, value, percent };
+  });
+  return [...cells, response];
+}
+---
+
+<section class="section epithelium" id="nose" data-scene>
+  <div class="wrap section-head">
+    <h2>{text.title}</h2>
+    <p class="lead">{text.lead}</p>
+  </div>
+  <div class="wrap noses" role="group" aria-label={text.chooseNose}>
+    {text.noses.map(({ id, label }, index) => (
+      <button data-nose={id} aria-pressed={index === 0 ? 'true' : 'false'}>
+        {label}
+      </button>
+    ))}
+  </div>
+  <div class="tissue">
+    <canvas id="tissue" data-canvas role="img" aria-label={text.sceneDescription}></canvas>
+    <div class="tag" id="cell-tag" hidden></div>
+  </div>
+  <p class="wrap no-3d">{localize(common, lang).no3d}</p>
+
+  <div class="wrap details">
+    <div>
+      <h3>{text.whoLivesHere}</h3>
+      <div class="cells" role="group" aria-label={text.whoLivesHere}>
+        {text.cells.map(({ id, name }, index) => (
+          <button data-cell={id} aria-pressed={index === 0 ? 'true' : 'false'}>
+            {name}
+          </button>
+        ))}
+      </div>
+      <div class="cell-cards" aria-live="polite">
+        {text.cells.map((cell, index) => (
+          <div data-cell-card={cell.id} hidden={index > 0}>
+            <h4>{cell.nickname}</h4>
+            <p>{cell.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div aria-live="polite">
+      {text.noses.map((nose, index) => (
+        <div class="nose-card" data-nose-card={nose.id} hidden={index > 0}>
+          <h3>{nose.title}</h3>
+          <p>{nose.text}</p>
+          <dl>
+            {barsFor(nose.id).map(({ name, value, percent }) => (
+              <div class="bar" style={`--percent: ${percent}%`}>
+                <dt>{name}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <h4>{text.cookieTest}</h4>
+          <p>{nose.behaviour}</p>
+        </div>
+      ))}
+    </div>
+
+    <div>
+      <h3>{text.trace}</h3>
+      <svg id="odor-trace" viewBox="0 0 320 150" aria-hidden="true">
+        <path class="baseline" d="M0 24H320"></path>
+        <path class="healthy"></path>
+        <path class="current"></path>
+      </svg>
+      <Button tone="sun" id="send-odor">
+        {text.sendOdor}
+      </Button>
+      <p class="small trace-note">{text.traceNote}</p>
+    </div>
+  </div>
+  <p class="wrap small note">
+    <span>
+      {text.note}
+      <a href={links.papers.aqp4}>Glia 2025</a>, <a href={links.papers.npc1}>iScience 2026</a>
+    </span>
+  </p>
+</section>
+
+<script>
+  import type { CellKind, Epithelium, Nose } from '@scenes/epithelium';
+  import { find, findAll, pressOnly } from '@scripts/dom';
+  import { mountScene } from '@scripts/mount-scene';
+  import { createOdorTrace } from '@scripts/odor-trace';
+
+  const noseButtons = findAll('[data-nose]');
+  const cellButtons = findAll('[data-cell]');
+  const tag = find('#cell-tag');
+  const trace = createOdorTrace(find<SVGSVGElement>('#odor-trace'));
+
+  let nose: Nose = 'healthy';
+  let cell: CellKind = 'neuron';
+  /** Resta vuota finché il 3D non è pronto: pulsanti e testi funzionano comunque. */
+  let scene: Epithelium | undefined;
+
+  const responseStrength = () => (nose === 'healthy' ? 1 : 0.5);
+
+  function chooseNose(button: HTMLElement) {
+    nose = button.dataset.nose as Nose;
+    pressOnly(noseButtons, button);
+    for (const card of findAll('[data-nose-card]')) card.hidden = card.dataset.noseCard !== nose;
+    trace.draw(responseStrength());
+    scene?.setNose(nose);
+  }
+
+  function showCell(kind: CellKind) {
+    cell = kind;
+    const button = cellButtons.find((candidate) => candidate.dataset.cell === kind)!;
+    pressOnly(cellButtons, button);
+    for (const card of findAll('[data-cell-card]')) card.hidden = card.dataset.cellCard !== kind;
+    tag.textContent = button.textContent;
+  }
+
+  for (const button of noseButtons) button.addEventListener('click', () => chooseNose(button));
+  for (const button of cellButtons) {
+    button.addEventListener('click', () => {
+      showCell(button.dataset.cell as CellKind);
+      scene?.highlight(cell);
+    });
+  }
+  find('#send-odor').addEventListener('click', () => {
+    trace.draw(responseStrength());
+    scene?.sendOdor();
+  });
+
+  showCell(cell);
+  trace.draw(responseStrength());
+
+  mountScene(find<HTMLCanvasElement>('#tissue'), async (canvas) => {
+    const { startEpithelium } = await import('@scenes/epithelium');
+    scene = startEpithelium(canvas, { tag, onCellClick: showCell });
+    scene.setNose(nose);
+    scene.highlight(cell);
+  });
+</script>
+
+<style>
+  .epithelium {
+    --focus: #fff;
+    padding-bottom: 64px;
+    background: var(--violet);
+    color: #fff;
+  }
+
+  .noses,
+  .cells {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .noses {
+    margin-top: 30px;
+  }
+  .noses button,
+  .cells button {
+    min-height: 46px;
+    padding: 6px 20px;
+    border: 2px solid #ffffffb0;
+    border-radius: 99px;
+    background: none;
+    color: #fff;
+    font: 800 16px/1.2 var(--font-text);
+    cursor: pointer;
+  }
+  .cells button {
+    padding-inline: 15px;
+    font-size: 15px;
+  }
+  .noses [aria-pressed='true'] {
+    border-color: var(--sun);
+    background: var(--sun);
+    color: var(--ink);
+  }
+  .cells [aria-pressed='true'] {
+    border-color: #fff;
+    background: #fff;
+    color: var(--ink);
+  }
+
+  .tissue {
+    position: relative;
+    height: min(60vh, 560px);
+    min-height: 380px;
+    margin-top: 18px;
+  }
+  .epithelium[data-scene='failed'] .tissue {
+    display: none;
+  }
+  .no-3d {
+    margin-top: 24px;
+  }
+  canvas {
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    touch-action: pan-y;
+  }
+  .tag {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 6px 14px;
+    border-radius: 99px;
+    background: #fff;
+    color: var(--ink);
+    font-weight: 800;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .details {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr 0.8fr;
+    gap: clamp(24px, 4vw, 56px);
+    margin-top: 26px;
+  }
+  h3 {
+    margin-bottom: 14px;
+  }
+  h4 {
+    color: var(--sun);
+    font-size: 21px;
+  }
+  .cell-cards {
+    min-height: 190px;
+    margin-top: 20px;
+  }
+  .cell-cards p {
+    margin-top: 8px;
+  }
+  .nose-card {
+    display: grid;
+    gap: 14px;
+  }
+  .nose-card h3 {
+    margin: 0;
+  }
+
+  dl {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+  }
+  .bar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 12px;
+    font-weight: 700;
+  }
+  dd {
+    margin: 0;
+  }
+  .bar::after {
+    content: '';
+    grid-column: 1 / -1;
+    height: 10px;
+    border-radius: 9px;
+    background: linear-gradient(var(--sun) 0 0) left / var(--percent) 100% no-repeat #ffffff2e;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    margin-bottom: 14px;
+    border-radius: 18px;
+    background: #381b78;
+  }
+  path {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .baseline {
+    stroke: #ffffff40;
+    stroke-width: 2;
+  }
+  .healthy {
+    stroke: #cdbbf5;
+    stroke-width: 3;
+    stroke-dasharray: 2 9;
+  }
+  .current {
+    stroke: var(--sun);
+    stroke-width: 5;
+  }
+  .trace-note {
+    margin-top: 12px;
+  }
+  .note {
+    margin-top: 34px;
+  }
+  .note span {
+    display: block;
+    max-width: 90ch;
+  }
+
+  @media (max-width: 1080px) {
+    .details {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 860px) {
+    .details {
+      grid-template-columns: 1fr;
+    }
+    .tissue {
+      height: 48vh;
+      min-height: 340px;
+    }
+    .cell-cards {
+      min-height: 0;
+    }
+  }
+</style>

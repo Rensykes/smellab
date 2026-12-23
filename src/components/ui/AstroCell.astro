@@ -1,0 +1,80 @@
+---
+/** Astrocita disegnato in SVG: non serve il 3D. Il seme decide la forma dei prolungamenti. */
+import { createRandom } from '@scripts/random';
+import CellFace from './CellFace.astro';
+
+interface Props {
+  color: string;
+  tipColor: string;
+  seed?: number;
+  arms?: number;
+  blinkDelay?: number;
+}
+
+const { color, tipColor, seed = 1, arms = 8, blinkDelay } = Astro.props;
+const random = createRandom(seed * 91);
+const point = (angle: number, radius: number) => ({
+  x: Math.cos(angle) * radius,
+  y: Math.sin(angle) * radius,
+});
+const xy = ({ x, y }: { x: number; y: number }) => `${x.toFixed(1)} ${y.toFixed(1)}`;
+
+const branches = Array.from({ length: arms }, (_, index) => {
+  const angle = ((index + (random() - 0.5) * 0.4) / arms) * Math.PI * 2 + 0.2;
+  const length = 62 + random() * 20;
+  const tip = point(angle + (random() - 0.5) * 0.5, length);
+  const middle = point(angle, length * 0.55);
+  const offshoot = point(angle + (random() > 0.5 ? 0.7 : -0.7), 21);
+  const twig = { x: middle.x + offshoot.x, y: middle.y + offshoot.y };
+  return {
+    tip,
+    twig,
+    arm: `M${xy(point(angle - 0.3, 26))}Q${xy(middle)} ${xy(tip)}Q${xy(middle)} ${xy(point(angle + 0.3, 26))}Z`,
+    twigPath: `M${xy({ x: middle.x * 0.92, y: middle.y * 0.92 })}L${xy(twig)}`,
+    delay: (-random() * 4).toFixed(1),
+  };
+});
+---
+
+<svg viewBox="-95 -95 190 190" aria-hidden="true">
+  {branches.map(({ tip, twig, arm, twigPath, delay }) => (
+    <g class="arm" style={`animation-delay: ${delay}s`}>
+      <path d={arm} fill={color} stroke={color} stroke-width="5" stroke-linejoin="round" />
+      <path d={twigPath} stroke={color} stroke-width="5" stroke-linecap="round" />
+      <circle cx={tip.x.toFixed(1)} cy={tip.y.toFixed(1)} r="6" fill={tipColor} />
+      <circle cx={twig.x.toFixed(1)} cy={twig.y.toFixed(1)} r="4.5" fill={tipColor} />
+    </g>
+  ))}
+  <circle r="33" fill={color}></circle>
+  <path d="M-22 -16A28 28 0 0 1 2 -27" class="shine"></path>
+  <CellFace scale={1.15} blinkDelay={blinkDelay} />
+</svg>
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .shine {
+    fill: none;
+    stroke: #fff;
+    stroke-opacity: 0.55;
+    stroke-width: 5;
+    stroke-linecap: round;
+  }
+  .arm {
+    animation: sway 4s ease-in-out infinite alternate;
+  }
+  :global(.calm) .arm {
+    animation: none;
+  }
+  @keyframes sway {
+    from {
+      transform: rotate(-4deg);
+    }
+    to {
+      transform: rotate(5deg) scale(1.04);
+    }
+  }
+</style>

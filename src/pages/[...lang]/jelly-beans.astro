@@ -1,0 +1,28 @@
+---
+import More from '@components/jelly-beans/More.astro';
+import NosePrint from '@components/jelly-beans/NosePrint.astro';
+import PinchedNose from '@components/jelly-beans/PinchedNose.astro';
+import ResearchTiles from '@components/jelly-beans/ResearchTiles.astro';
+import WhyFlavor from '@components/jelly-beans/WhyFlavor.astro';
+import texts from '@content/texts/jelly-beans.json';
+import { languagePaths, localize } from '@i18n';
+import BaseLayout from '@layouts/BaseLayout.astro';
+
+export const getStaticPaths = languagePaths;
+const { lang } = Astro.props;
+const text = localize(texts, lang);
+---
+
+<BaseLayout
+  lang={lang}
+  page="jelly-beans"
+  title={text.pageTitle}
+  description={text.description}
+  themeColor="#ff9dbb"
+>
+  <PinchedNose lang={lang} />
+  <WhyFlavor lang={lang} />
+  <NosePrint lang={lang} />
+  <ResearchTiles lang={lang} />
+  <More lang={lang} />
+</BaseLayout>

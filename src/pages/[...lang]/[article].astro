@@ -1,0 +1,21 @@
+---
+/** Crea una pagina per ogni file di testo in src/content/pages/<lingua>/. */
+import { langFolder, type Lang } from '@i18n';
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('pages');
+  return entries.map((entry) => {
+    const [lang, article] = entry.id.split('/') as [Lang, string];
+    return { params: { lang: langFolder(lang), article }, props: { lang, article, entry } };
+  });
+}
+
+const { lang, article, entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<ArticleLayout lang={lang} page={article} {...entry.data}>
+  <Content />
+</ArticleLayout>

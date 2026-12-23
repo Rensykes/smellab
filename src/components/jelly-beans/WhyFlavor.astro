@@ -1,0 +1,42 @@
+---
+import texts from '@content/texts/jelly-beans.json';
+import { localize, type Lang } from '@i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { why: text } = localize(texts, Astro.props.lang);
+---
+
+<section class="section">
+  <div class="wrap columns">
+    <h2>{text.title}</h2>
+    <div class="paragraphs">
+      {text.text.map((paragraph) => (
+        <p class="lead">{paragraph}</p>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    background: #ffd34d;
+  }
+  .columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(24px, 5vw, 80px);
+    align-items: center;
+  }
+  .paragraphs {
+    display: grid;
+    gap: 16px;
+  }
+  @media (max-width: 860px) {
+    .columns {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

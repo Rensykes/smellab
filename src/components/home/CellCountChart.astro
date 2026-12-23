@@ -1,0 +1,80 @@
+---
+/** Densità di cellule misurate nell'articolo su AQP4, con l'errore standard. */
+import cellCounts from '@content/data/aqp4-cell-counts.json';
+import { formatNumber, localize, type Lang } from '@i18n';
+
+interface Props {
+  lang: Lang;
+  title: string;
+}
+
+const { lang, title } = Astro.props;
+const { conditions, groups } = localize(cellCounts, lang);
+---
+
+<figure>
+  <figcaption>{title}</figcaption>
+  {groups.map(({ name, counts }) => {
+    const highest = Math.max(...counts.map(({ mean }) => mean));
+    return (
+      <div class="group">
+        <h4>{name}</h4>
+        {counts.map(({ mean, error }, index) => (
+          <div class:list={['row', conditions[index].id]}>
+            <span>{conditions[index].name}</span>
+            <i style={`width: ${((mean / highest) * 100).toFixed(1)}%`} />
+            <b>
+              {formatNumber(mean, lang)} <small>± {error}</small>
+            </b>
+          </div>
+        ))}
+      </div>
+    );
+  })}
+</figure>
+
+<style>
+  figure {
+    display: grid;
+    gap: 22px;
+  }
+  figcaption {
+    font-weight: 800;
+  }
+  .group {
+    display: grid;
+    gap: 7px;
+  }
+  h4 {
+    margin-bottom: 2px;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 150px 1fr 104px;
+    gap: 12px;
+    align-items: center;
+    font-size: 15px;
+    line-height: 1.2;
+  }
+  i {
+    height: 20px;
+    border-radius: 4px 10px 10px 4px;
+    background: #b9a4e6;
+  }
+  .healthy i {
+    background: var(--violet);
+  }
+  b {
+    font-variant-numeric: tabular-nums;
+  }
+  small {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  @media (max-width: 860px) {
+    .row {
+      grid-template-columns: 104px 1fr 92px;
+      gap: 8px;
+    }
+  }
+</style>

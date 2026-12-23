@@ -1,0 +1,186 @@
+---
+/** Il viaggio di un odore: il 3D resta fermo mentre i testi delle cinque tappe scorrono. */
+import Button from '@components/ui/Button.astro';
+import texts from '@content/texts/journey.json';
+import { localize, type Lang } from '@i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const text = localize(texts, Astro.props.lang);
+---
+
+<section class="journey" id="journey" data-scene>
+  <div class="stage">
+    <canvas id="journey-canvas" data-canvas role="img" aria-label={text.sceneDescription}></canvas>
+    <div class="wrap stops">
+      {text.stops.map((stop) => (
+        <a href={`#stop-${stop.id}`}>{stop.label}</a>
+      ))}
+    </div>
+  </div>
+  <div class="panels">
+    {text.stops.map((stop) => (
+      <div class:list={['panel', stop.id]} id={`stop-${stop.id}`}>
+        <div class="wrap">
+          <h2>{stop.title}</h2>
+          <p class="lead">{stop.text}</p>
+          {stop.fact && <p class="fact">{stop.fact}</p>}
+          {stop.cta && <Button href="#nose">{stop.cta}</Button>}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  import { find, findAll } from '@scripts/dom';
+  import { mountScene } from '@scripts/mount-scene';
+
+  const journey = find('.journey');
+  const stopLinks = findAll('.stops a');
+
+  /** Evidenzia la tappa raggiunta. L'ultima ha lo sfondo chiaro, quindi i testi diventano scuri. */
+  function showStop(current: number) {
+    stopLinks.forEach((link, index) => {
+      if (index === current) link.setAttribute('aria-current', 'step');
+      else link.removeAttribute('aria-current');
+    });
+    journey.classList.toggle('daylight', current === stopLinks.length - 1);
+  }
+
+  mountScene(find<HTMLCanvasElement>('#journey-canvas'), async (canvas) => {
+    const { startJourney } = await import('@scenes/journey');
+    startJourney(canvas, { panels: findAll('.panel'), onStopChange: showStop });
+  });
+</script>
+
+<style>
+  .journey {
+    --focus: #fff;
+    position: relative;
+    background: var(--violet-night);
+    color: #fff;
+  }
+  .stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+  }
+  canvas {
+    width: 100%;
+    height: 100%;
+  }
+  /* Velo scuro dietro ai testi. */
+  .stage::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #1b0a3db3, #1b0a3d00 58%);
+    transition: opacity 0.4s;
+    pointer-events: none;
+  }
+  .daylight .stage::after {
+    opacity: 0;
+  }
+
+  .stops {
+    position: absolute;
+    inset: auto 0 18px;
+    z-index: 3;
+    display: flex;
+    gap: 8px;
+    transition: color 0.4s;
+  }
+  .stops a {
+    flex: 1;
+    padding: 10px 4px 6px;
+    border-top: 5px solid #ffffff59;
+    font-size: 15px;
+    font-weight: 800;
+    text-decoration: none;
+    opacity: 0.85;
+  }
+  .stops [aria-current] {
+    border-color: var(--sun);
+    opacity: 1;
+  }
+  .daylight .stops {
+    color: var(--ink);
+  }
+  .daylight .stops a {
+    border-color: #3a1c4d40;
+  }
+  .daylight .stops [aria-current] {
+    border-color: var(--ink);
+  }
+
+  .panels {
+    position: relative;
+    margin-top: -100svh;
+    pointer-events: none;
+  }
+  .panel {
+    display: flex;
+    align-items: flex-start;
+    height: 135svh;
+  }
+  .panel:last-child {
+    height: 100svh;
+  }
+  .panel > .wrap {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+    height: 100svh;
+  }
+  .panel .wrap > :global(*) {
+    max-width: 530px;
+  }
+  .panel :global(a) {
+    pointer-events: auto;
+  }
+  .choice {
+    color: var(--ink);
+  }
+  /* Senza 3D lo sfondo resta scuro fino alla fine. */
+  .journey[data-scene='failed'] .choice {
+    color: #fff;
+  }
+  .fact {
+    padding: 15px 20px;
+    border-radius: 22px;
+    background: #ffffff26;
+    font-weight: 700;
+  }
+
+  @media (max-width: 860px) {
+    .stage::after {
+      background: linear-gradient(0deg, #1b0a3de0 32%, #1b0a3d00 66%);
+    }
+    .stops a {
+      padding: 4px;
+      font-size: 0;
+    }
+    .panel > .wrap {
+      justify-content: flex-end;
+      gap: 12px;
+      padding-bottom: 70px;
+    }
+    h2 {
+      font-size: 31px;
+    }
+    p {
+      font-size: 16.5px;
+      line-height: 1.45;
+    }
+    .fact {
+      padding: 11px 16px;
+    }
+  }
+</style>

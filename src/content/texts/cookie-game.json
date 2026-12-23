@@ -1,0 +1,126 @@
+{
+  "title": {
+    "en": "Find the hidden cookie",
+    "it": "Trova il biscotto nascosto"
+  },
+  "lead": {
+    "en": "This is a real test from our lab. A mouse looks for a cookie buried under its bedding, and we time it. Now you are the mouse.",
+    "it": "Questo è un test vero del nostro laboratorio. Un topo cerca un biscotto sepolto nella lettiera e noi lo cronometriamo. Adesso il topo sei tu."
+  },
+  "howTo": {
+    "en": "Move with the pointer, your finger or the arrow keys. You only see the smell when your nose is close enough to catch it.",
+    "it": "Muoviti con il puntatore, il dito o le frecce. Vedi l’odore solo quando il naso è abbastanza vicino da sentirlo."
+  },
+  "sceneDescription": {
+    "en": "Game: steer a mouse in its cage to find a buried cookie",
+    "it": "Gioco: guida un topolino nella gabbia per trovare un biscotto sepolto"
+  },
+  "noseSignal": {
+    "en": "What the nose picks up",
+    "it": "Che cosa sente il naso"
+  },
+  "start": {
+    "en": "Start sniffing",
+    "it": "Comincia ad annusare"
+  },
+  "next": {
+    "en": "Next round",
+    "it": "Prossima prova"
+  },
+  "again": {
+    "en": "Play again",
+    "it": "Gioca ancora"
+  },
+  "found": {
+    "en": "Found in {s} seconds!",
+    "it": "Trovato in {s} secondi!"
+  },
+  "lost": {
+    "en": "Time is up. Here is where it was hiding.",
+    "it": "Tempo scaduto. Ecco dov’era nascosto."
+  },
+  "notFound": {
+    "en": "not found",
+    "it": "non trovato"
+  },
+  "yourTimes": {
+    "en": "Your times",
+    "it": "I tuoi tempi"
+  },
+  "seconds": {
+    "en": "s",
+    "it": "s"
+  },
+  "conclusion": {
+    "en": "In our studies, mice with a weaker sense of smell took longer to find the buried cookie. With the cookie in sight, there was no difference.",
+    "it": "Nei nostri studi i topi con un olfatto più debole ci mettevano di più a trovare il biscotto sepolto. Con il biscotto in vista non c’erano differenze."
+  },
+  "rounds": [
+    {
+      "title": {
+        "en": "Round 1: a healthy nose",
+        "it": "Prova 1: un naso sano"
+      },
+      "intro": {
+        "en": "The cookie is buried. Sweep the cage until you catch its smell.",
+        "it": "Il biscotto è sepolto. Esplora la gabbia finché non ne senti l’odore."
+      },
+      "afterFound": {
+        "en": "Your nose led the way. Now let’s make it harder.",
+        "it": "Il naso ti ha fatto strada. Ora complichiamo le cose."
+      },
+      "afterLost": {
+        "en": "It happens, even with a healthy nose. Now let’s make it harder.",
+        "it": "Capita, anche con un naso sano. Ora complichiamo le cose."
+      },
+      "label": {
+        "en": "Healthy nose",
+        "it": "Naso sano"
+      }
+    },
+    {
+      "title": {
+        "en": "Round 2: a weaker nose",
+        "it": "Prova 2: un naso più debole"
+      },
+      "intro": {
+        "en": "Now your nose is weaker, like in our mice with fewer smell neurons. Same cage, new hiding place.",
+        "it": "Ora il naso è più debole, come nei nostri topi con meno neuroni olfattivi. Stessa gabbia, nuovo nascondiglio."
+      },
+      "afterFound": {
+        "en": "Harder, right? The smell was there, but the nose caught it only from very close.",
+        "it": "Più difficile, vero? L’odore c’era, ma il naso lo sentiva solo da molto vicino."
+      },
+      "afterLost": {
+        "en": "Hard, right? The smell was there, but the nose catches it only from very close.",
+        "it": "Difficile, vero? L’odore c’era, ma il naso lo sente solo da molto vicino."
+      },
+      "label": {
+        "en": "Weaker nose",
+        "it": "Naso più debole"
+      }
+    },
+    {
+      "title": {
+        "en": "Round 3: weaker nose, cookie in sight",
+        "it": "Prova 3: naso debole, biscotto in vista"
+      },
+      "intro": {
+        "en": "Same weak nose, but the cookie sits on top of the bedding.",
+        "it": "Stesso naso debole, ma il biscotto è sopra la lettiera."
+      },
+      "afterFound": {
+        "en": "Legs and appetite were fine all along. That is why we do this round too: it shows the trouble is in the nose.",
+        "it": "Zampe e appetito erano a posto. Per questo facciamo anche questa prova: mostra che il problema è nel naso."
+      },
+      "afterLost": {
+        "en": "The cookie was on top of the bedding this time. You can look for it with your eyes.",
+        "it": "Questa volta il biscotto era sopra la lettiera. Puoi cercarlo con gli occhi."
+      },
+      "label": {
+        "en": "Weaker nose, cookie in sight",
+        "it": "Naso debole, biscotto in vista"
+      }
+    }
+  ]
+}

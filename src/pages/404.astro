@@ -1,0 +1,55 @@
+---
+/** GitHub Pages ha una sola pagina 404, quindi il messaggio è in tutte le lingue. */
+import AstroCell from '@components/ui/AstroCell.astro';
+import common from '@content/texts/common.json';
+import texts from '@content/texts/not-found.json';
+import { DEFAULT_LANG, LANGUAGES, localize, pageUrl } from '@i18n';
+import BaseLayout from '@layouts/BaseLayout.astro';
+---
+
+<BaseLayout lang={DEFAULT_LANG} title={`${texts.title.en}, Smellab`} hidden>
+  <div class="wrap page">
+    <div class="cell">
+      <AstroCell color="#9a7bea" tipColor="#dccbff" seed={5} />
+    </div>
+    {LANGUAGES.map((lang) => {
+      const text = localize(texts, lang);
+      return (
+        <section lang={lang}>
+          <h1>{text.title}</h1>
+          <p class="lead">{text.text}</p>
+          <a href={pageUrl(lang)}>{localize(common, lang).backHome}</a>
+        </section>
+      );
+    })}
+  </div>
+</BaseLayout>
+
+<style>
+  .page {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 60px;
+    min-height: 80svh;
+    align-content: center;
+    padding-block: 130px 70px;
+  }
+  .cell {
+    grid-column: 1 / -1;
+    width: 220px;
+  }
+  h1 {
+    font-size: clamp(32px, 4vw, 50px);
+  }
+  p {
+    margin: 14px 0;
+  }
+  a {
+    font-weight: 800;
+  }
+  @media (max-width: 860px) {
+    .page {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

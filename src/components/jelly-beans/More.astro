@@ -1,0 +1,39 @@
+---
+/** Rimanda alle sezioni della home su gruppo ed eventi. */
+import Button from '@components/ui/Button.astro';
+import texts from '@content/texts/jelly-beans.json';
+import { localize, pageUrl, type Lang } from '@i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { more: text } = localize(texts, lang);
+---
+
+<section class="section">
+  <div class="wrap">
+    <h2>{text.title}</h2>
+    <p class="lead">{text.text}</p>
+    <div class="links">
+      <Button href={pageUrl(lang, '', 'tabula-rasa')}>{text.events}</Button>
+      <Button href={pageUrl(lang, '', 'team')}>{text.team}</Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    background: #9fdcff;
+  }
+  .lead {
+    max-width: 58ch;
+    margin-block: 14px 26px;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+</style>

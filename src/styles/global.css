@@ -1,0 +1,141 @@
+@import './fonts.css';
+
+/* Colori e caratteri del sito. */
+:root {
+  --ink: #3a1c4d;
+  --sand: #fff1e0;
+  --cream: #fffaf2;
+  --peach: #ffcf9f;
+  --rust: #a8460c;
+  --violet: #4a2796;
+  --violet-night: #2b1657;
+  --lilac: #efe3ff;
+  --sun: #ffd166;
+  --font-title: Fraunces, Georgia, serif;
+  --font-text: Nunito, system-ui, sans-serif;
+  --bounce: cubic-bezier(0.4, 1.8, 0.5, 1);
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 16px;
+}
+/* .calm: animazioni spente, vedi scripts/motion.ts */
+html.calm {
+  scroll-behavior: auto;
+}
+body {
+  margin: 0;
+  background: var(--sand);
+  color: var(--ink);
+  font: 17px/1.55 var(--font-text);
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-variation-settings: 'SOFT' 100;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(42px, 5.6vw, 78px);
+  line-height: 1.03;
+}
+h2 {
+  font-size: clamp(32px, 4vw, 54px);
+}
+h3 {
+  font-size: 25px;
+}
+h4 {
+  font-size: 19px;
+  letter-spacing: 0;
+}
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+p {
+  text-wrap: pretty;
+}
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+canvas {
+  display: block;
+}
+[hidden] {
+  display: none !important;
+}
+:focus-visible {
+  outline: 3px solid var(--focus, var(--violet));
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Classi usate in tutto il sito. */
+.wrap {
+  width: min(1240px, 100% - 40px);
+  margin-inline: auto;
+}
+.section {
+  padding-block: clamp(64px, 8vw, 116px);
+}
+.lead {
+  font-size: 20px;
+  line-height: 1.5;
+}
+.small {
+  font-size: 15px;
+}
+.section-head {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(18px, 5vw, 72px);
+  align-items: end;
+}
+.section-head p + p {
+  margin-top: 12px;
+}
+
+/* Messaggio che prende il posto di una scena quando il browser non ha il 3D (vedi scripts/mount-scene.ts). */
+.no-3d {
+  display: none;
+}
+[data-scene='failed'] .no-3d {
+  display: block;
+}
+[data-scene='failed'] canvas[data-canvas] {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .section-head {
+    grid-template-columns: 1fr;
+  }
+}

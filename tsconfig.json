@@ -1,0 +1,16 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "include": [".astro/types.d.ts", "**/*"],
+  "exclude": ["dist"],
+  "compilerOptions": {
+    "paths": {
+      "@components/*": ["./src/components/*"],
+      "@content/*": ["./src/content/*"],
+      "@i18n": ["./src/i18n/index.ts"],
+      "@layouts/*": ["./src/layouts/*"],
+      "@scenes/*": ["./src/scenes/*"],
+      "@scripts/*": ["./src/scripts/*"],
+      "@three/*": ["./src/three/*"]
+    }
+  }
+}

@@ -1,0 +1,61 @@
+---
+/** Il logo: due neuroni olfattivi fanno da doppia "l" di Smellab. */
+interface Props {
+  color?: string;
+  secondColor?: string;
+}
+
+const { color = 'var(--rust)', secondColor = '#6d45c4' } = Astro.props;
+const neurons = [
+  { x: 86, direction: 1, fill: color },
+  { x: 99, direction: -1, fill: secondColor },
+];
+---
+
+<svg viewBox="-4 0 164 62" role="img" aria-label="Smellab">
+  <g class="letters" fill={color}>
+    <text x="78" y="46" text-anchor="end">
+      Sme
+    </text>
+    <text x="108" y="46">
+      ab
+    </text>
+  </g>
+  {neurons.map(({ x, direction, fill }) => (
+    <g transform={`translate(${x} 0)`} style={`color: ${fill}`}>
+      <g transform={`scale(${direction} 1)`}>
+        <path class="cilia" d="M0 17C0 10-8 9-20 8M0 17C0 8-5 5-15 3M0 17C0 9 3 6 6 2M0 17C0 11-9 13-17 13" />
+      </g>
+      <path class="axon" d="M0 28C0 42-1 52 4 55Q8 57 11 54" />
+      <path d="M0 14C7 20 6 31 0 33C-6 31-7 20 0 14Z" fill="currentColor" />
+      <circle cy="24" r="2.6" fill="#2a1436" />
+    </g>
+  ))}
+</svg>
+
+<style>
+  svg {
+    display: block;
+    width: 150px;
+  }
+  .letters {
+    font-family: var(--font-title);
+    font-size: 38px;
+    font-weight: 700;
+  }
+  .cilia,
+  .axon {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+  }
+  .axon {
+    stroke-width: 2.4;
+  }
+  @media (max-width: 480px) {
+    svg {
+      width: 118px;
+    }
+  }
+</style>

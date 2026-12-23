@@ -1,0 +1,144 @@
+---
+import Logo from '@components/ui/Logo.astro';
+import { navigation } from '@content/navigation';
+import common from '@content/texts/common.json';
+import { LANGUAGE_NAMES, localize, otherLanguage, pageUrl, type Lang } from '@i18n';
+
+interface Props {
+  lang: Lang;
+  page: string;
+}
+
+const { lang, page } = Astro.props;
+const text = localize(common, lang);
+const other = otherLanguage(lang);
+const items = navigation.map((item) => ({
+  label: text.navigation[item.label],
+  href: pageUrl(lang, item.page, item.section),
+  current: item.page && item.page === page ? ('page' as const) : undefined,
+}));
+---
+
+<nav>
+  <div class="wrap bar">
+    <a href={pageUrl(lang)} aria-label="Smellab">
+      <Logo />
+    </a>
+    <div class="links">
+      {items.map(({ label, href, current }) => (
+        <a href={href} aria-current={current}>
+          {label}
+        </a>
+      ))}
+    </div>
+    <a class="language" href={pageUrl(other, page)} hreflang={other} lang={other}>
+      {LANGUAGE_NAMES[other]}
+    </a>
+    <details class="menu">
+      <summary>{text.menu}</summary>
+      <div>
+        {items.map(({ label, href, current }) => (
+          <a href={href} aria-current={current}>
+            {label}
+          </a>
+        ))}
+      </div>
+    </details>
+  </div>
+</nav>
+
+<script>
+  import { find } from '@scripts/dom';
+
+  // Il menu del telefono si chiude dopo la scelta o con Esc.
+  const menu = find<HTMLDetailsElement>('.menu');
+  menu.addEventListener('click', (event) => {
+    if ((event.target as Element).closest('a')) menu.open = false;
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') menu.open = false;
+  });
+</script>
+
+<style>
+  nav {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 6;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding-block: 18px;
+  }
+  a {
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .links a:hover,
+  .language:hover,
+  [aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+  .links {
+    display: flex;
+    gap: 22px;
+    margin-left: auto;
+  }
+  .language {
+    padding: 5px 14px;
+    border: 2px solid;
+    border-radius: 99px;
+  }
+  .menu {
+    display: none;
+    position: relative;
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 99px;
+    background: var(--ink);
+    color: #fff;
+    font-weight: 800;
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .menu div {
+    position: absolute;
+    top: 52px;
+    right: 0;
+    display: grid;
+    min-width: 210px;
+    padding: 10px;
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 18px 40px #3a1c4d40;
+  }
+  .menu div a {
+    padding: 11px 16px;
+  }
+  @media (max-width: 1180px) {
+    .links {
+      display: none;
+    }
+    .menu {
+      display: block;
+    }
+    .language {
+      margin-left: auto;
+    }
+  }
+  @media (max-width: 480px) {
+    .bar {
+      gap: 10px;
+    }
+  }
+</style>

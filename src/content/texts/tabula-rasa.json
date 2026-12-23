@@ -1,0 +1,36 @@
+{
+  "title": {
+    "en": "Tabula Rasa, science outside the lab",
+    "it": "Tabula Rasa, la scienza fuori dal laboratorio"
+  },
+  "lead": {
+    "en": "Science cafés, dinners in the dark and tastings for people curious about their own senses. Events are held in Italian.",
+    "it": "Caffè scientifici, cene al buio e degustazioni per persone curiose dei propri sensi."
+  },
+  "tryAtHome": {
+    "en": "New dates will appear here. Until then, try this at home:",
+    "it": "Le prossime date compariranno qui. Intanto prova questo a casa:"
+  },
+  "steps": [
+    {
+      "en": "Pinch your nose and chew a jelly bean. You will only taste sweet or sour.",
+      "it": "Tappati il naso e mastica una caramella jelly bean. Sentirai solo dolce o aspro."
+    },
+    {
+      "en": "Now let go of your nose. The flavor arrives all at once, because most of it is smell.",
+      "it": "Ora libera il naso. Il sapore arriva tutto insieme, perché in gran parte è olfatto."
+    }
+  ],
+  "tryOnline": {
+    "en": "Or pinch a nose online",
+    "it": "Oppure tappa un naso online"
+  },
+  "season": {
+    "en": "The 2026 season",
+    "it": "La stagione 2026"
+  },
+  "details": {
+    "en": "Event details on smellab.org",
+    "it": "Dettagli degli eventi su smellab.org"
+  }
+}

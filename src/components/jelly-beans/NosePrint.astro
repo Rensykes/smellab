@@ -1,0 +1,141 @@
+---
+/** L'impronta del naso: si dice com'è ogni odore e il disegno cambia. */
+import { links } from '@content/links';
+import texts from '@content/texts/jelly-beans.json';
+import { localize, type Lang } from '@i18n';
+import { nosePrintRings } from '@scripts/nose-print';
+
+interface Props {
+  lang: Lang;
+}
+
+const { nosePrint: text } = localize(texts, Astro.props.lang);
+const rings = nosePrintRings(text.scents.map(({ start }) => start));
+---
+
+<section class="section">
+  <div class="wrap columns">
+    <div>
+      <h2>{text.title}</h2>
+      <p class="lead">{text.lead}</p>
+      <div class="scents" data-levels={JSON.stringify(text.levels)}>
+        {text.scents.map(({ name, start }) => (
+          <button data-level={start}>
+            {name}
+            <small>{text.levels[start]}</small>
+          </button>
+        ))}
+      </div>
+      <p class="small note">
+        {text.note}
+        {text.source}: <a href={links.papers.receptorDiversity}>Mainland et al., Nature Neuroscience 2014</a>
+      </p>
+    </div>
+    <svg id="nose-print" viewBox="-160 -170 320 340" role="img" aria-label={text.description}>
+      {rings.map(({ path, color }) => (
+        <path d={path} stroke={color} />
+      ))}
+    </svg>
+  </div>
+</section>
+
+<script>
+  import { find, findAll } from '@scripts/dom';
+  import { nosePrintRings } from '@scripts/nose-print';
+
+  const scents = find('.scents');
+  const buttons = findAll('button', scents);
+  const levelNames: string[] = JSON.parse(scents.dataset.levels!);
+  const ringPaths = findAll<SVGPathElement>('#nose-print path');
+
+  function redraw() {
+    nosePrintRings(buttons.map((button) => Number(button.dataset.level))).forEach(
+      ({ path, color }, index) => {
+        ringPaths[index].setAttribute('d', path);
+        ringPaths[index].setAttribute('stroke', color);
+      },
+    );
+  }
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const level = (Number(button.dataset.level) + 1) % levelNames.length;
+      button.dataset.level = String(level);
+      find('small', button).textContent = levelNames[level];
+      redraw();
+    });
+  }
+</script>
+
+<style>
+  section {
+    --focus: #fff;
+    background: #6a37c4;
+    color: #fff;
+  }
+  .columns {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: clamp(24px, 5vw, 80px);
+    align-items: center;
+  }
+  .lead {
+    margin-top: 14px;
+  }
+  .scents {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 26px;
+  }
+  button {
+    min-height: 74px;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 22px;
+    background: #d5c2ff;
+    color: var(--ink);
+    font: 800 18px var(--font-text);
+    text-align: left;
+    cursor: pointer;
+  }
+  button[data-level='1'] {
+    background: #9fdcff;
+  }
+  button[data-level='2'] {
+    background: #ffd34d;
+  }
+  small {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .note {
+    margin-top: 18px;
+  }
+  svg {
+    display: block;
+    justify-self: center;
+    width: 100%;
+    max-width: 440px;
+  }
+  path {
+    fill: none;
+    stroke-width: 5.5;
+    stroke-linejoin: round;
+    transition:
+      d 0.7s,
+      stroke 0.4s;
+  }
+  :global(.calm) path {
+    transition: none;
+  }
+  @media (max-width: 860px) {
+    .columns {
+      grid-template-columns: 1fr;
+    }
+    button {
+      padding: 10px 14px;
+    }
+  }
+</style>

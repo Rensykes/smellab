@@ -1,0 +1,42 @@
+---
+/** Pulsante: un link se ha `href`, altrimenti un <button>. */
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = { tone?: 'ink' | 'sun' } & HTMLAttributes<'a'> & HTMLAttributes<'button'>;
+
+const { tone = 'ink', class: className, ...attributes } = Astro.props;
+const Tag = attributes.href ? 'a' : 'button';
+---
+
+<Tag class:list={['button', tone, className]} {...attributes}>
+  <slot />
+</Tag>
+
+<style>
+  .button {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    justify-content: center;
+    justify-self: start;
+    min-height: 52px;
+    padding: 8px 26px;
+    border: 0;
+    border-radius: 99px;
+    font: 800 17px/1.2 var(--font-text);
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .button:hover {
+    transform: translateY(-3px) rotate(-1deg);
+  }
+  .ink {
+    background: var(--ink);
+    color: #fff;
+  }
+  .sun {
+    background: var(--sun);
+    color: var(--ink);
+  }
+</style>

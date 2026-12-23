@@ -1,0 +1,82 @@
+{
+  "title": {
+    "en": "Papers in a minute",
+    "it": "Articoli in un minuto"
+  },
+  "allPublications": {
+    "en": "All publications",
+    "it": "Tutte le pubblicazioni"
+  },
+  "read": {
+    "en": "Read the paper",
+    "it": "Leggi l’articolo"
+  },
+  "question": {
+    "en": "The question",
+    "it": "La domanda"
+  },
+  "finding": {
+    "en": "What we found",
+    "it": "Che cosa abbiamo trovato"
+  },
+  "meaning": {
+    "en": "Why it matters",
+    "it": "Perché conta"
+  },
+  "aqp4": {
+    "title": {
+      "en": "Tiny water channels keep the nose sharp",
+      "it": "Minuscoli canali per l’acqua tengono in forma il naso"
+    },
+    "question": {
+      "en": "Supporting cells in the nose carry aquaporin-4, a channel for water, in several versions. Does each version matter?",
+      "it": "Le cellule di sostegno del naso hanno l’acquaporina-4, un canale per l’acqua, in più versioni. Ogni versione conta?"
+    },
+    "finding": {
+      "en": "Yes. Without a version that makes up only about 6% of the total, mice lost roughly a third of their mature smell neurons, their response to odors dropped by about half and they took longer to find hidden food.",
+      "it": "Sì. Senza una versione che vale solo circa il 6% del totale, i topi avevano circa un terzo in meno di neuroni olfattivi maturi, una risposta agli odori quasi dimezzata e impiegavano più tempo a trovare il cibo nascosto."
+    },
+    "meaning": {
+      "en": "Smell depends on the whole neighborhood of cells, not only on neurons.",
+      "it": "L’olfatto dipende da tutto il vicinato di cellule, non solo dai neuroni."
+    },
+    "chartTitle": {
+      "en": "Cells per mm² of olfactory epithelium (mean ± standard error)",
+      "it": "Cellule per mm² di epitelio olfattivo (media ± errore standard)"
+    },
+    "photoAlt": {
+      "en": "Nine microscope images of mouse olfactory epithelium stained for aquaporin-4 and cytokeratin 8",
+      "it": "Nove immagini al microscopio di epitelio olfattivo di topo, colorate per acquaporina-4 e citocheratina 8"
+    },
+    "photoCaption": {
+      "en": "The real thing under the microscope: aquaporin-4 in green, supporting cells in red, nuclei in blue. Top row: healthy tissue. Middle: without AQP4ex. Bottom: without the AQP4 clusters.",
+      "it": "Il tessuto vero al microscopio: acquaporina-4 in verde, cellule di sostegno in rosso, nuclei in blu. In alto: tessuto sano. Al centro: senza AQP4ex. In basso: senza gli aggregati di AQP4."
+    },
+    "photoCredit": {
+      "en": "Figure 1 from Lobraico et al., Glia 2025. Resized.",
+      "it": "Figura 1 da Lobraico et al., Glia 2025. Ridimensionata."
+    }
+  },
+  "npc1": {
+    "title": {
+      "en": "In a rare disease, the nose may speak first",
+      "it": "In una malattia rara il naso potrebbe parlare per primo"
+    },
+    "question": {
+      "en": "Niemann-Pick type C1 slowly damages the brain. Does it reach the smell system too, and how early?",
+      "it": "La Niemann-Pick di tipo C1 danneggia lentamente il cervello. Colpisce anche l’olfatto, e quanto presto?"
+    },
+    "finding": {
+      "en": "In mice with a human mutation, mature smell neurons were already fewer at 36 days of age, before movement problems begin. Responses to odors were about half as strong.",
+      "it": "In topi con una mutazione umana, i neuroni olfattivi maturi erano già meno numerosi a 36 giorni di vita, prima che comincino i problemi di movimento. Le risposte agli odori erano circa la metà."
+    },
+    "meaning": {
+      "en": "A smell test is simple and painless. It might one day help doctors follow this disease.",
+      "it": "Un test dell’olfatto è semplice e indolore. Un giorno potrebbe aiutare i medici a seguire questa malattia."
+    },
+    "more": {
+      "en": "More about NPC1",
+      "it": "Approfondisci NPC1"
+    }
+  }
+}

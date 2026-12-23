@@ -1,0 +1,122 @@
+---
+/** Pagina di solo testo, sobria e senza personaggi. Il contenuto arriva da un file .mdx. */
+import common from '@content/texts/common.json';
+import { localize, pageUrl, type Lang } from '@i18n';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  lang: Lang;
+  page: string;
+  title: string;
+  pageTitle: string;
+  description: string;
+  lead: string;
+  draft: boolean;
+}
+
+const { lang, page, title, pageTitle, description, lead, draft } = Astro.props;
+const text = localize(common, lang);
+---
+
+<BaseLayout
+  lang={lang}
+  page={page}
+  title={pageTitle}
+  description={description}
+  themeColor="#e6dcf3"
+  hidden={draft}
+>
+  <article>
+    <header>
+      <div class="column">
+        {draft && <p class="draft">{text.draft}</p>}
+        <h1>{title}</h1>
+        <p class="lead">{lead}</p>
+      </div>
+    </header>
+    <div class="column prose">
+      <slot />
+      <p class="back">
+        <a href={pageUrl(lang)}>{text.backHome}</a>
+      </p>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  article {
+    background: #faf6f1;
+  }
+  header {
+    padding: 140px 0 64px;
+    background: #e6dcf3;
+  }
+  .column {
+    width: min(760px, 100% - 40px);
+    margin-inline: auto;
+  }
+  h1 {
+    font-size: clamp(40px, 5vw, 64px);
+  }
+  .lead {
+    max-width: 60ch;
+    margin-top: 20px;
+  }
+  .draft {
+    display: inline-block;
+    margin-bottom: 24px;
+    padding: 9px 16px;
+    border-radius: 12px;
+    background: #fff;
+    font-weight: 800;
+  }
+  .prose {
+    padding-block: 56px 90px;
+    font-size: 18.5px;
+    line-height: 1.65;
+  }
+  .prose :global(h2) {
+    margin: 48px 0 12px;
+    font-size: clamp(26px, 3vw, 34px);
+  }
+  .prose :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .prose :global(p + p) {
+    margin-top: 16px;
+  }
+  .prose :global(ul) {
+    display: grid;
+    gap: 10px;
+  }
+  .prose :global(ul + p) {
+    margin-top: 40px;
+    font-size: 16px;
+  }
+  .prose :global(li) {
+    position: relative;
+    padding-left: 24px;
+  }
+  .prose :global(li::before) {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 0.62em;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #7a54d6;
+  }
+  .prose :global(figure) {
+    margin-top: 34px;
+  }
+  .back {
+    margin-top: 32px;
+    font-weight: 800;
+  }
+  @media (max-width: 860px) {
+    header {
+      padding: 112px 0 44px;
+    }
+  }
+</style>

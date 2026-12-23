@@ -1,0 +1,109 @@
+---
+import Button from '@components/ui/Button.astro';
+import SmellTimeline from '@components/ui/SmellTimeline.astro';
+import { links } from '@content/links';
+import texts from '@content/texts/papers.json';
+import { localize, pageUrl, type Lang } from '@i18n';
+import { Image } from 'astro:assets';
+import tissuePhoto from '../../assets/images/aqp4-tissue.jpg';
+import CellCountChart from './CellCountChart.astro';
+import PaperSummary from './PaperSummary.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const text = localize(texts, lang);
+---
+
+<section class="section" id="papers">
+  <div class="wrap">
+    <h2>{text.title}</h2>
+
+    <article>
+      <PaperSummary
+        lang={lang}
+        paper={text.aqp4}
+        citation="Lobraico et al., Glia 2025"
+        href={links.papers.aqp4}
+      />
+      <CellCountChart lang={lang} title={text.aqp4.chartTitle} />
+      <figure class="photo">
+        <Image
+          src={tissuePhoto}
+          alt={text.aqp4.photoAlt}
+          widths={[460, 920]}
+          sizes="(max-width: 860px) 92vw, 460px"
+        />
+        <figcaption>
+          {text.aqp4.photoCaption}
+          <small>
+            <a href={links.papers.aqp4}>{text.aqp4.photoCredit}</a>
+            <a href={links.ccBy}>CC BY 4.0</a>
+          </small>
+        </figcaption>
+      </figure>
+    </article>
+
+    <article>
+      <PaperSummary
+        lang={lang}
+        paper={text.npc1}
+        citation="Fioriello et al., iScience 2026"
+        href={links.papers.npc1}
+      />
+      <div class="aside">
+        <SmellTimeline lang={lang} />
+        <Button href={pageUrl(lang, 'npc1')}>{text.npc1.more}</Button>
+      </div>
+    </article>
+
+    <p class="all">
+      <a href={links.allPublications}>{text.allPublications}</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  article {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px clamp(28px, 6vw, 90px);
+    padding-block: 58px 56px;
+    border-bottom: 2px solid #3a1c4d26;
+  }
+  .photo {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 460px) 1fr;
+    gap: 28px;
+    align-items: end;
+  }
+  .photo :global(img) {
+    width: 100%;
+    border-radius: 22px;
+  }
+  figcaption {
+    max-width: 52ch;
+  }
+  small {
+    display: block;
+    font-size: 14px;
+  }
+  .aside {
+    display: grid;
+    gap: 34px;
+    align-content: center;
+  }
+  .all {
+    margin-top: 22px;
+    font-weight: 800;
+  }
+  @media (max-width: 860px) {
+    article,
+    .photo {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

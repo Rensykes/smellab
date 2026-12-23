@@ -1,0 +1,121 @@
+---
+import AstroCell from '@components/ui/AstroCell.astro';
+import Button from '@components/ui/Button.astro';
+import people from '@content/data/team.json';
+import { links } from '@content/links';
+import texts from '@content/texts/team.json';
+import { localize, type Lang } from '@i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const text = localize(texts, lang);
+---
+
+<section class="section team" id="team">
+  <div class="wrap">
+    <h2>{text.title}</h2>
+    <ul>
+      {localize(people, lang).map((person, index) => (
+        <li>
+          <div class="cell">
+            <AstroCell
+              color={person.color}
+              tipColor={person.tipColor}
+              seed={index + 3}
+              arms={7 + (index % 3)}
+              blinkDelay={-index * 0.83}
+            />
+          </div>
+          <h3>{person.name}</h3>
+          <small>{person.role}</small>
+          <p>{person.topic}</p>
+        </li>
+      ))}
+    </ul>
+    <div class="join">
+      <div>
+        <h3>{text.join.title}</h3>
+        <p>{text.join.text}</p>
+      </div>
+      <Button href={`mailto:${links.labEmail}`}>{text.join.cta}</Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .team {
+    background: var(--lilac);
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 44px 32px;
+    margin-top: 40px;
+  }
+  li {
+    text-align: center;
+  }
+  .cell {
+    width: 180px;
+    margin-inline: auto;
+    transition: transform 0.5s var(--bounce);
+  }
+  li:hover .cell {
+    transform: rotate(14deg) scale(1.08);
+  }
+  :global(.calm) .cell {
+    transition: none;
+  }
+  small {
+    display: block;
+    margin: 4px 0 8px;
+    color: #6a3bb5;
+    font-size: 15px;
+    font-weight: 800;
+  }
+  li p {
+    max-width: 32ch;
+    margin-inline: auto;
+  }
+  .join {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px 48px;
+    margin-top: 64px;
+    padding: 32px 36px;
+    border-radius: 32px;
+    background: #fff;
+  }
+  .join p {
+    max-width: 62ch;
+    margin-top: 8px;
+  }
+  .join :global(a) {
+    flex-shrink: 0;
+    align-self: center;
+  }
+  @media (max-width: 860px) {
+    ul {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px 16px;
+    }
+    .cell {
+      width: 130px;
+    }
+    h3 {
+      font-size: 21px;
+    }
+    .join {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 26px;
+    }
+    .join :global(a) {
+      align-self: flex-start;
+    }
+  }
+</style>

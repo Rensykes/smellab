@@ -1,0 +1,99 @@
+{
+  "sceneDescription": {
+    "en": "Animated journey from a mouse’s nose to its brain",
+    "it": "Viaggio animato dal naso di un topo al suo cervello"
+  },
+  "stops": [
+    {
+      "id": "air",
+      "label": {
+        "en": "The air",
+        "it": "L’aria"
+      },
+      "title": {
+        "en": "Follow a smell into the brain",
+        "it": "Segui un odore fino al cervello"
+      },
+      "text": {
+        "en": "Every odor starts as a few molecules in the air. Scroll, and travel with them through the world we study.",
+        "it": "Ogni odore comincia con poche molecole nell’aria. Scorri e viaggia con loro nel mondo che studiamo."
+      }
+    },
+    {
+      "id": "nose",
+      "label": {
+        "en": "The nose",
+        "it": "Il naso"
+      },
+      "title": {
+        "en": "First stop: the olfactory epithelium",
+        "it": "Prima fermata: l’epitelio olfattivo"
+      },
+      "text": {
+        "en": "Purple neurons catch odor molecules with their cilia. The golden sustentacular cells beside them move water through aquaporin-4 channels.",
+        "it": "I neuroni viola catturano le molecole odorose con le ciglia. Accanto, le cellule sustentacolari dorate fanno passare l’acqua attraverso i canali di acquaporina-4."
+      },
+      "fact": {
+        "en": "We record from mouse and human tissue to learn how the catch becomes a signal, fast enough to follow every sniff.",
+        "it": "Registriamo da tessuti di topo e umani per capire come la cattura diventa un segnale, abbastanza in fretta da seguire ogni annusata."
+      }
+    },
+    {
+      "id": "bulb",
+      "label": {
+        "en": "The bulb",
+        "it": "Il bulbo"
+      },
+      "title": {
+        "en": "In the olfactory bulb, astrocytes listen in",
+        "it": "Nel bulbo olfattivo gli astrociti ascoltano"
+      },
+      "text": {
+        "en": "Signals arrive in round knots called glomeruli. Astrocytes hug them, change shape and send calcium waves.",
+        "it": "I segnali arrivano in gomitoli chiamati glomeruli. Gli astrociti li abbracciano, cambiano forma e mandano onde di calcio."
+      },
+      "fact": {
+        "en": "We are asking whether they help decide if a smell is lovely or awful.",
+        "it": "Ci chiediamo se aiutino a decidere quando un odore è buonissimo o pessimo."
+      }
+    },
+    {
+      "id": "rinse",
+      "label": {
+        "en": "The rinse",
+        "it": "Il lavaggio"
+      },
+      "title": {
+        "en": "Then the brain rinses itself",
+        "it": "Poi il cervello si dà una sciacquata"
+      },
+      "text": {
+        "en": "The glymphatic system washes away waste such as amyloid-beta. It relies on aquaporin-4, on the feet that astrocytes rest on blood vessels.",
+        "it": "Il sistema glinfatico porta via gli scarti, come la beta-amiloide. Si affida all’acquaporina-4, sui piedini che gli astrociti appoggiano ai vasi sanguigni."
+      },
+      "fact": {
+        "en": "Smell often fades early in Alzheimer’s disease. Could the nose give an early warning?",
+        "it": "Nella malattia di Alzheimer l’olfatto spesso cala presto. Il naso può avvisarci in anticipo?"
+      }
+    },
+    {
+      "id": "choice",
+      "label": {
+        "en": "The choice",
+        "it": "La scelta"
+      },
+      "title": {
+        "en": "And the mouse decides: yum or yuck",
+        "it": "E il topo decide: gnam o bleah"
+      },
+      "text": {
+        "en": "We read each tiny posture with machine learning, to learn how an odor becomes an action.",
+        "it": "Leggiamo ogni minima postura con il machine learning, per capire come un odore diventa un’azione."
+      },
+      "cta": {
+        "en": "Look inside the nose",
+        "it": "Guarda dentro il naso"
+      }
+    }
+  ]
+}

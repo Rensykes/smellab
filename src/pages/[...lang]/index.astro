@@ -1,0 +1,24 @@
+---
+import CookieGame from '@components/home/CookieGame.astro';
+import Epithelium from '@components/home/Epithelium.astro';
+import Hero from '@components/home/Hero.astro';
+import Journey from '@components/home/Journey.astro';
+import Papers from '@components/home/Papers.astro';
+import TabulaRasa from '@components/home/TabulaRasa.astro';
+import Team from '@components/home/Team.astro';
+import { languagePaths } from '@i18n';
+import BaseLayout from '@layouts/BaseLayout.astro';
+
+export const getStaticPaths = languagePaths;
+const { lang } = Astro.props;
+---
+
+<BaseLayout lang={lang}>
+  <Hero lang={lang} />
+  <Journey lang={lang} />
+  <Epithelium lang={lang} />
+  <CookieGame lang={lang} />
+  <Papers lang={lang} />
+  <Team lang={lang} />
+  <TabulaRasa lang={lang} />
+</BaseLayout>

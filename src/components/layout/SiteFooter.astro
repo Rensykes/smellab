@@ -1,0 +1,69 @@
+---
+import Logo from '@components/ui/Logo.astro';
+import { links } from '@content/links';
+import common from '@content/texts/common.json';
+import { localize, type Lang } from '@i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const text = localize(common, Astro.props.lang);
+---
+
+<footer>
+  <div class="wrap content">
+    <Logo color="#ffb070" secondColor="#c9b3f7" />
+    <p>{text.address}</p>
+    <p>
+      <a href={`mailto:${links.tabulaRasaEmail}`}>{links.tabulaRasaEmail}</a>
+    </p>
+    <button id="motion" data-play={text.motion.play}>
+      {text.motion.pause}
+    </button>
+  </div>
+</footer>
+
+<script>
+  import { find } from '@scripts/dom';
+  import { isCalm, toggleMotion } from '@scripts/motion';
+
+  const button = find('#motion');
+  if (isCalm) button.textContent = button.dataset.play!;
+  button.addEventListener('click', toggleMotion);
+</script>
+
+<style>
+  footer {
+    --focus: #fff;
+    padding: 44px 0;
+    background: var(--ink);
+    color: #ffe9d3;
+  }
+  .content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px 48px;
+  }
+  p {
+    max-width: 48ch;
+    font-size: 16px;
+  }
+  button {
+    min-height: 46px;
+    margin-left: auto;
+    padding: 0 20px;
+    border: 2px solid #ffe9d3;
+    border-radius: 99px;
+    background: none;
+    color: inherit;
+    font: 800 15px var(--font-text);
+    cursor: pointer;
+  }
+  @media (max-width: 860px) {
+    button {
+      margin-left: 0;
+    }
+  }
+</style>

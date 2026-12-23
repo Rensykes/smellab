@@ -1,0 +1,122 @@
+---
+/** Linea del tempo NPC1 nei topi: l'olfatto cambia prima del movimento. */
+import texts from '@content/texts/smell-timeline.json';
+import { localize, type Lang } from '@i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const text = localize(texts, Astro.props.lang);
+const { smell, movement } = text;
+---
+
+<figure>
+  <figcaption>{text.title}</figcaption>
+  <div
+    class="line"
+    role="img"
+    aria-label={`${smell.label}: ${smell.age}. ${movement.label}: ${movement.age}.`}
+  >
+    <span class="birth">
+      <i></i>
+      <small>{text.birth}</small>
+    </span>
+    <span class="smell">
+      <b>{smell.label}</b>
+      <i></i>
+      <small>{smell.age}</small>
+    </span>
+    <span class="movement">
+      <i></i>
+      <small>{movement.age}</small>
+      <b>{movement.label}</b>
+    </span>
+  </div>
+</figure>
+
+<style>
+  figure {
+    padding: 24px 26px 20px;
+    border-radius: 28px;
+    background: #fff;
+    line-height: 1.4;
+  }
+  figcaption {
+    font-weight: 800;
+  }
+  .line {
+    position: relative;
+    height: 158px;
+    margin-top: 10px;
+    font-size: 15px;
+  }
+  .line::before {
+    content: '';
+    position: absolute;
+    inset: 60px 0 auto;
+    height: 4px;
+    border-radius: 4px;
+    background: #3a1c4d33;
+  }
+  span {
+    position: absolute;
+    top: 0;
+    height: 100%;
+  }
+  .birth {
+    left: 0;
+  }
+  .smell {
+    left: 36%;
+  }
+  .movement {
+    left: 60%;
+    width: 30%;
+  }
+  i {
+    position: absolute;
+    top: 53px;
+    left: 0;
+    width: 18px;
+    height: 18px;
+    border-radius: 9px;
+    background: #8b7a96;
+  }
+  .smell i {
+    top: 51px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #e8742a;
+  }
+  .movement i {
+    width: 100%;
+    background: var(--violet);
+  }
+  small,
+  b {
+    position: absolute;
+    left: 0;
+    line-height: 1.2;
+  }
+  small {
+    top: 80px;
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .smell b {
+    bottom: 112px;
+    width: max-content;
+    max-width: min(24vw, 130px);
+  }
+  .movement b {
+    top: 102px;
+  }
+  @media (max-width: 480px) {
+    figure {
+      padding: 20px 18px 16px;
+    }
+  }
+</style>

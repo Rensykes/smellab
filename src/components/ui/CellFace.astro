@@ -1,0 +1,43 @@
+---
+/** Faccina SVG centrata nell'origine, da mettere dentro un altro <svg>. */
+interface Props {
+  scale?: number;
+  /** Ritardo del battito di ciglia, in secondi: evita che le facce lo facciano tutte insieme. */
+  blinkDelay?: number;
+}
+
+const { scale = 1, blinkDelay = 0 } = Astro.props;
+const ink = '#2a1436';
+const blush = '#ff6f8f';
+---
+
+<g transform={`scale(${scale})`}>
+  <g class="eyes" style={`animation-delay: ${blinkDelay}s`}>
+    <ellipse cx="-9" rx="4" ry="5.2" fill={ink}></ellipse>
+    <ellipse cx="9" rx="4" ry="5.2" fill={ink}></ellipse>
+    <circle cx="-7.6" cy="-2" r="1.5" fill="#fff"></circle>
+    <circle cx="10.4" cy="-2" r="1.5" fill="#fff"></circle>
+  </g>
+  <path d="M-3.6 5q3.6 4.6 7.2 0" fill="none" stroke={ink} stroke-width="1.8" stroke-linecap="round"></path>
+  <ellipse cx="-16" cy="6" rx="3.6" ry="2.3" fill={blush} opacity=".6"></ellipse>
+  <ellipse cx="16" cy="6" rx="3.6" ry="2.3" fill={blush} opacity=".6"></ellipse>
+</g>
+
+<style>
+  .eyes {
+    animation: blink 4.6s infinite;
+  }
+  :global(.calm) .eyes {
+    animation: none;
+  }
+  @keyframes blink {
+    0%,
+    95%,
+    100% {
+      transform: scaleY(1);
+    }
+    97.5% {
+      transform: scaleY(0.1);
+    }
+  }
+</style>

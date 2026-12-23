@@ -1,0 +1,66 @@
+[
+  {
+    "date": {
+      "en": "28 Jan",
+      "it": "28 gen"
+    },
+    "title": "Olfatto, il Senso Dimenticato",
+    "kind": "Caffè scienza"
+  },
+  {
+    "date": {
+      "en": "25 Feb",
+      "it": "25 feb"
+    },
+    "title": "Cena Sensoriale al Buio",
+    "kind": "Cena sensoriale"
+  },
+  {
+    "date": {
+      "en": "30 Mar",
+      "it": "30 mar"
+    },
+    "title": "Master Science",
+    "kind": "Gioco"
+  },
+  {
+    "date": {
+      "en": "13 Apr",
+      "it": "13 apr"
+    },
+    "title": "Wine Tasting: Neuroenology",
+    "kind": "Degustazione"
+  },
+  {
+    "date": {
+      "en": "26 May",
+      "it": "26 mag"
+    },
+    "title": "Tra Scienza e Musica",
+    "kind": "Caffè scienza"
+  },
+  {
+    "date": {
+      "en": "21 Oct",
+      "it": "21 ott"
+    },
+    "title": "Ciò che gli occhi non vedono",
+    "kind": "Caffè scienza"
+  },
+  {
+    "date": {
+      "en": "26 Nov",
+      "it": "26 nov"
+    },
+    "title": "Toccare per credere",
+    "kind": "Caffè scienza"
+  },
+  {
+    "date": {
+      "en": "9 Dec",
+      "it": "9 dic"
+    },
+    "title": "Pint of Flavor",
+    "kind": "Degustazione birre"
+  }
+]

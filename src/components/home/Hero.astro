@@ -1,0 +1,109 @@
+---
+/** Apertura: il giardino degli astrociti. */
+import AstroCell from '@components/ui/AstroCell.astro';
+import Button from '@components/ui/Button.astro';
+import texts from '@content/texts/hero.json';
+import { localize, type Lang } from '@i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const text = localize(texts, Astro.props.lang);
+---
+
+<header class="hero" data-scene>
+  <canvas id="garden" data-canvas role="img" aria-label={text.sceneDescription}></canvas>
+  <div class="no-3d drawing">
+    <AstroCell color="#ff8a3d" tipColor="#ffd9a0" seed={4} arms={9} />
+  </div>
+  <div class="wrap content">
+    <h1>{text.title}</h1>
+    <p class="lead">{text.lead}</p>
+    <Button href="#journey">{text.cta}</Button>
+  </div>
+  <p class="hint">{text.hint}</p>
+</header>
+
+<script>
+  import { find } from '@scripts/dom';
+  import { mountScene } from '@scripts/mount-scene';
+
+  mountScene(find<HTMLCanvasElement>('#garden'), async (canvas) => {
+    const { startGarden } = await import('@scenes/garden');
+    startGarden(canvas);
+  });
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    height: min(100svh, 900px);
+    min-height: 600px;
+    background: linear-gradient(#ffc793, #ffdcc0 55%, #ead6ff);
+    overflow: hidden;
+  }
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .drawing {
+    position: absolute;
+    top: 16%;
+    right: 6%;
+    width: min(46vw, 460px);
+  }
+  .content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 22px;
+    height: 100%;
+    /* I clic fuori dal pulsante arrivano agli astrociti. */
+    pointer-events: none;
+  }
+  .content > :global(*) {
+    max-width: 560px;
+  }
+  .content :global(a) {
+    pointer-events: auto;
+  }
+  .hint {
+    position: absolute;
+    right: max(20px, calc(50% - 620px));
+    bottom: 26px;
+    z-index: 2;
+    font-weight: 700;
+    pointer-events: none;
+  }
+  .hero[data-scene='failed'] .hint {
+    display: none;
+  }
+  @media (max-width: 860px) {
+    .hero {
+      height: auto;
+      min-height: 0;
+      padding-top: min(92vw, 440px);
+    }
+    canvas {
+      height: min(108vw, 540px);
+    }
+    .drawing {
+      top: 80px;
+      right: 11%;
+      width: min(78vw, 350px);
+    }
+    .content {
+      height: auto;
+      padding: 24px 0 80px;
+    }
+    .hint {
+      inset-inline: 20px;
+      font-size: 15px;
+    }
+  }
+</style>

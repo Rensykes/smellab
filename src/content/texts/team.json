@@ -1,0 +1,20 @@
+{
+  "title": {
+    "en": "The Smelly Team",
+    "it": "The Smelly Team"
+  },
+  "join": {
+    "title": {
+      "en": "Want to join us?",
+      "it": "Vuoi lavorare con noi?"
+    },
+    "text": {
+      "en": "If you are curious about smell and would like to do a thesis, a PhD, an internship or a collaboration, write to us. Tell us who you are and which question you would love to answer.",
+      "it": "Se l’olfatto ti incuriosisce e vorresti fare una tesi, un dottorato, un tirocinio o una collaborazione, scrivici. Raccontaci chi sei e a quale domanda ti piacerebbe rispondere."
+    },
+    "cta": {
+      "en": "Write to the lab",
+      "it": "Scrivi al laboratorio"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "title": {
+    "en": "Smellab, where noses meet the world of olfaction",
+    "it": "Smellab, dove i nasi incontrano il mondo dell’olfatto"
+  },
+  "description": {
+    "en": "The olfaction lab at the University of Bari: how neurons, supporting cells and astrocytes turn smells into signals.",
+    "it": "Il laboratorio dell’olfatto dell’Università di Bari: come neuroni, cellule di sostegno e astrociti trasformano gli odori in segnali."
+  },
+  "skipToContent": {
+    "en": "Skip to content",
+    "it": "Vai al contenuto"
+  },
+  "menu": {
+    "en": "Menu",
+    "it": "Menu"
+  },
+  "navigation": {
+    "research": {
+      "en": "What we work on",
+      "it": "Cosa studiamo"
+    },
+    "nose": {
+      "en": "Inside the nose",
+      "it": "Dentro il naso"
+    },
+    "game": {
+      "en": "Play",
+      "it": "Gioca"
+    },
+    "papers": {
+      "en": "Papers",
+      "it": "Articoli"
+    },
+    "npc1": {
+      "en": "NPC1",
+      "it": "NPC1"
+    },
+    "jellyBeans": {
+      "en": "Jelly beans",
+      "it": "Jelly bean"
+    },
+    "team": {
+      "en": "Team",
+      "it": "Il gruppo"
+    },
+    "tabulaRasa": {
+      "en": "Tabula Rasa",
+      "it": "Tabula Rasa"
+    }
+  },
+  "motion": {
+    "pause": {
+      "en": "Pause animations",
+      "it": "Ferma le animazioni"
+    },
+    "play": {
+      "en": "Play animations",
+      "it": "Avvia le animazioni"
+    }
+  },
+  "no3d": {
+    "en": "This browser cannot show the 3D scene. All the information is in the text.",
+    "it": "Questo browser non riesce a mostrare la scena 3D. Tutte le informazioni sono nel testo."
+  },
+  "address": {
+    "en": "Department of Translational Biomedicine and Neuroscience, Policlinico of Bari, Piazza Giulio Cesare 11, 70124 Bari, Italy",
+    "it": "Dipartimento di Biomedicina Traslazionale e Neuroscienze, Policlinico di Bari, Piazza Giulio Cesare 11, 70124 Bari"
+  },
+  "backHome": {
+    "en": "Back to the home page",
+    "it": "Torna alla pagina iniziale"
+  },
+  "draft": {
+    "en": "Draft: this text is waiting for review by the research team.",
+    "it": "Bozza: questo testo aspetta la revisione del gruppo di ricerca."
+  }
+}

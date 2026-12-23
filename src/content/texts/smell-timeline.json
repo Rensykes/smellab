@@ -1,0 +1,30 @@
+{
+  "title": {
+    "en": "In mice, smell changes come before movement problems",
+    "it": "Nei topi l’olfatto cambia prima dei problemi di movimento"
+  },
+  "birth": {
+    "en": "Birth",
+    "it": "Nascita"
+  },
+  "smell": {
+    "label": {
+      "en": "Smell already altered",
+      "it": "Olfatto già alterato"
+    },
+    "age": {
+      "en": "36 days",
+      "it": "36 giorni"
+    }
+  },
+  "movement": {
+    "label": {
+      "en": "Movement problems become evident",
+      "it": "Problemi di movimento evidenti"
+    },
+    "age": {
+      "en": "2 to 3 months",
+      "it": "2-3 mesi"
+    }
+  }
+}

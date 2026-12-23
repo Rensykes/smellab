@@ -1,0 +1,231 @@
+{
+  "title": {
+    "en": "Meet the neighbors inside your nose",
+    "it": "Il vicinato dentro il tuo naso"
+  },
+  "lead": {
+    "en": "This is the olfactory epithelium. Tap a cell to meet it, then change one thing and watch what happens to the others.",
+    "it": "Questo è l’epitelio olfattivo. Tocca una cellula per conoscerla, poi cambia una cosa sola e guarda che cosa succede alle altre."
+  },
+  "sceneDescription": {
+    "en": "Interactive 3D model of the olfactory epithelium. The same information is in the buttons and text below.",
+    "it": "Modello 3D interattivo dell’epitelio olfattivo. Le stesse informazioni sono nei pulsanti e nel testo qui sotto."
+  },
+  "chooseNose": {
+    "en": "Choose a nose",
+    "it": "Scegli un naso"
+  },
+  "whoLivesHere": {
+    "en": "Who lives here",
+    "it": "Chi ci abita"
+  },
+  "sendOdor": {
+    "en": "Send an odor",
+    "it": "Manda un odore"
+  },
+  "trace": {
+    "en": "Electrical response to an odor",
+    "it": "Risposta elettrica a un odore"
+  },
+  "traceNote": {
+    "en": "Dashed line: healthy nose. Curves are simplified.",
+    "it": "Linea tratteggiata: naso sano. Curve semplificate."
+  },
+  "note": {
+    "en": "Schematic, not to scale. With the two aquaporin-4 changes, cells disappear in roughly the proportions measured in mice; for NPC1 the number is illustrative.",
+    "it": "Schema non in scala. Nelle due varianti dell’acquaporina-4 le cellule spariscono all’incirca nelle proporzioni misurate nei topi; per NPC1 il numero è indicativo."
+  },
+  "counts": {
+    "neurons": {
+      "en": "Mature neurons",
+      "it": "Neuroni maturi"
+    },
+    "stem": {
+      "en": "Dividing stem cells",
+      "it": "Staminali in divisione"
+    },
+    "fewer": {
+      "en": "fewer",
+      "it": "in meno"
+    },
+    "noChange": {
+      "en": "no clear change",
+      "it": "nessun cambiamento chiaro"
+    },
+    "cellsPerMm2": {
+      "en": "cells per mm²",
+      "it": "cellule per mm²"
+    },
+    "response": {
+      "en": "Odor response",
+      "it": "Risposta all’odore"
+    },
+    "fullResponse": {
+      "en": "full",
+      "it": "piena"
+    },
+    "halfResponse": {
+      "en": "about half",
+      "it": "circa la metà"
+    }
+  },
+  "cookieTest": {
+    "en": "In the cookie test",
+    "it": "Nel test del biscotto"
+  },
+  "noses": [
+    {
+      "id": "healthy",
+      "label": {
+        "en": "Healthy nose",
+        "it": "Naso sano"
+      },
+      "title": {
+        "en": "Everyone is in place",
+        "it": "Tutti al loro posto"
+      },
+      "text": {
+        "en": "Neurons, supporting cells and stem cells sit close together, and a smell triggers a strong signal.",
+        "it": "Neuroni, cellule di sostegno e staminali stanno vicini, e un odore accende un segnale forte."
+      },
+      "behaviour": {
+        "en": "Finds the hidden cookie and notices when an odor changes.",
+        "it": "Trova il biscotto nascosto e si accorge quando un odore cambia."
+      }
+    },
+    {
+      "id": "no-aqp4ex",
+      "label": {
+        "en": "Without AQP4ex",
+        "it": "Senza AQP4ex"
+      },
+      "title": {
+        "en": "One small channel is missing",
+        "it": "Manca un piccolo canale"
+      },
+      "text": {
+        "en": "AQP4ex is only about 6% of the aquaporin-4 in this tissue, yet without it many cells are gone.",
+        "it": "AQP4ex è solo circa il 6% dell’acquaporina-4 di questo tessuto, eppure senza di lui mancano molte cellule."
+      },
+      "behaviour": {
+        "en": "Slowest to find the hidden cookie.",
+        "it": "Il più lento a trovare il biscotto nascosto."
+      }
+    },
+    {
+      "id": "no-aqp4-clusters",
+      "label": {
+        "en": "Without AQP4 clusters",
+        "it": "Senza aggregati di AQP4"
+      },
+      "title": {
+        "en": "The channels cannot group together",
+        "it": "I canali non riescono a raggrupparsi"
+      },
+      "text": {
+        "en": "Without the clusters, called OAPs, aquaporin-4 almost disappears from the tissue.",
+        "it": "Senza gli aggregati, chiamati OAP, l’acquaporina-4 sparisce quasi del tutto dal tessuto."
+      },
+      "behaviour": {
+        "en": "Slow to find the cookie, and did not notice when the odor changed.",
+        "it": "Lento a trovare il biscotto, e non si accorge quando l’odore cambia."
+      }
+    },
+    {
+      "id": "npc1",
+      "label": {
+        "en": "With the NPC1 mutation",
+        "it": "Con la mutazione NPC1"
+      },
+      "title": {
+        "en": "Cholesterol gets stuck inside cells",
+        "it": "Il colesterolo resta bloccato nelle cellule"
+      },
+      "text": {
+        "en": "Mature neurons are fewer, more cells die and immune cells climb into the tissue (seen in few animals). Stem cells keep working.",
+        "it": "I neuroni maturi sono meno, muoiono più cellule e le cellule immunitarie salgono nel tessuto (visto in pochi animali). Le staminali continuano a lavorare."
+      },
+      "behaviour": {
+        "en": "Takes longer to find a buried cookie, not one in plain sight.",
+        "it": "Ci mette di più a trovare un biscotto sepolto, non uno in vista."
+      }
+    }
+  ],
+  "cells": [
+    {
+      "id": "neuron",
+      "name": {
+        "en": "Olfactory neuron",
+        "it": "Neurone olfattivo"
+      },
+      "nickname": {
+        "en": "The one that sniffs",
+        "it": "Quello che annusa"
+      },
+      "text": {
+        "en": "Its cilia wave in the mucus and catch odor molecules, then turn the catch into an electrical signal. New ones are born throughout life.",
+        "it": "Le sue ciglia ondeggiano nel muco, catturano le molecole odorose e trasformano la cattura in un segnale elettrico. Ne nascono di nuovi per tutta la vita."
+      }
+    },
+    {
+      "id": "supporting",
+      "name": {
+        "en": "Supporting cell",
+        "it": "Cellula di sostegno"
+      },
+      "nickname": {
+        "en": "The quiet helper",
+        "it": "L’aiutante silenziosa"
+      },
+      "text": {
+        "en": "Wraps the neurons, feeds them and cleans up. In some ways it behaves like an astrocyte. The blue rings are aquaporin-4, its water channel.",
+        "it": "Avvolge i neuroni, li nutre e fa pulizia. Per certi versi si comporta come un astrocita. Gli anelli blu sono l’acquaporina-4, il suo canale per l’acqua."
+      }
+    },
+    {
+      "id": "stem",
+      "name": {
+        "en": "Stem cell",
+        "it": "Cellula staminale"
+      },
+      "nickname": {
+        "en": "The one who makes more",
+        "it": "Quella che ne fa altre"
+      },
+      "text": {
+        "en": "A globose basal cell. It keeps dividing at the bottom of the tissue to replace neurons and other cells.",
+        "it": "Una cellula basale globosa. Continua a dividersi sul fondo del tessuto per sostituire neuroni e altre cellule."
+      }
+    },
+    {
+      "id": "reserve",
+      "name": {
+        "en": "Reserve stem cell",
+        "it": "Staminale di riserva"
+      },
+      "nickname": {
+        "en": "The one on call",
+        "it": "Quella di guardia"
+      },
+      "text": {
+        "en": "A horizontal basal cell. It rests, flat against the floor, and wakes up when the tissue is damaged.",
+        "it": "Una cellula basale orizzontale. Riposa, piatta contro il pavimento, e si sveglia quando il tessuto è danneggiato."
+      }
+    },
+    {
+      "id": "macrophage",
+      "name": {
+        "en": "Macrophage",
+        "it": "Macrofago"
+      },
+      "nickname": {
+        "en": "The cleaner",
+        "it": "Lo spazzino"
+      },
+      "text": {
+        "en": "An immune cell that usually stays below the floor. In mice with the NPC1 mutation we saw it climb in among the others.",
+        "it": "Una cellula immunitaria che di solito resta sotto il pavimento. Nei topi con la mutazione NPC1 l’abbiamo vista salire fra le altre."
+      }
+    }
+  ]
+}

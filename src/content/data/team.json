@@ -1,0 +1,80 @@
+[
+  {
+    "name": "Michele Dibattista",
+    "role": {
+      "en": "Associate Professor in Physiology",
+      "it": "Responsabile del laboratorio, Fisiologia"
+    },
+    "topic": {
+      "en": "How olfactory neurons turn odorants into signals.",
+      "it": "Come i neuroni olfattivi trasformano gli odori in segnali."
+    },
+    "color": "#ff9a56",
+    "tipColor": "#ffd29a"
+  },
+  {
+    "name": "Donatella Lobraico",
+    "role": {
+      "en": "Postdoc in Neuroscience",
+      "it": "Postdoc in Neuroscienze"
+    },
+    "topic": {
+      "en": "Astrocytes in the olfactory bulb, supporting cells in the epithelium, and mouse behavior.",
+      "it": "Astrociti nel bulbo olfattivo, cellule di sostegno nell’epitelio e comportamento dei topi."
+    },
+    "color": "#9a7bea",
+    "tipColor": "#dccbff"
+  },
+  {
+    "name": "Raffaella Pia Gatta",
+    "role": {
+      "en": "PhD, 2nd year",
+      "it": "Dottorato, 2º anno"
+    },
+    "topic": {
+      "en": "Alzheimer’s disease in mice and what it does to smell.",
+      "it": "La malattia di Alzheimer nei topi e i suoi effetti sull’olfatto."
+    },
+    "color": "#ff7f9f",
+    "tipColor": "#ffc7d5"
+  },
+  {
+    "name": "Maria Grazia Fioriello",
+    "role": {
+      "en": "PhD, 3rd year",
+      "it": "Dottorato, 3º anno"
+    },
+    "topic": {
+      "en": "Niemann-Pick C1 and the olfactory epithelium.",
+      "it": "La Niemann-Pick C1 e l’epitelio olfattivo."
+    },
+    "color": "#3fb8a5",
+    "tipColor": "#b5eadf"
+  },
+  {
+    "name": "Ivana De Marinis",
+    "role": {
+      "en": "PhD, 1st year",
+      "it": "Dottorato, 1º anno"
+    },
+    "topic": {
+      "en": "Electrophysiology of the human olfactory epithelium.",
+      "it": "Elettrofisiologia dell’epitelio olfattivo umano."
+    },
+    "color": "#3fa7e0",
+    "tipColor": "#b9e2fa"
+  },
+  {
+    "name": "Bianca Lorè",
+    "role": {
+      "en": "Internship, Medicine",
+      "it": "Tirocinio, Medicina"
+    },
+    "topic": {
+      "en": "Alzheimer’s disease. Loves mice!",
+      "it": "La malattia di Alzheimer. Adora i topi!"
+    },
+    "color": "#f2b632",
+    "tipColor": "#ffe9ae"
+  }
+]

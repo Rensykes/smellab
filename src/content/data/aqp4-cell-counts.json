@@ -1,0 +1,87 @@
+{
+  "conditions": [
+    {
+      "id": "healthy",
+      "name": {
+        "en": "Healthy",
+        "it": "Sano"
+      }
+    },
+    {
+      "id": "no-aqp4ex",
+      "name": {
+        "en": "Without AQP4ex",
+        "it": "Senza AQP4ex"
+      }
+    },
+    {
+      "id": "no-aqp4-clusters",
+      "name": {
+        "en": "Without AQP4 clusters",
+        "it": "Senza aggregati di AQP4"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "name": {
+        "en": "Mature neurons",
+        "it": "Neuroni maturi"
+      },
+      "counts": [
+        {
+          "mean": 2525,
+          "error": 151
+        },
+        {
+          "mean": 1632,
+          "error": 59
+        },
+        {
+          "mean": 1530,
+          "error": 66
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Supporting cells",
+        "it": "Cellule di sostegno"
+      },
+      "counts": [
+        {
+          "mean": 1009,
+          "error": 47
+        },
+        {
+          "mean": 766,
+          "error": 56
+        },
+        {
+          "mean": 818,
+          "error": 51
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Dividing stem cells",
+        "it": "Staminali in divisione"
+      },
+      "counts": [
+        {
+          "mean": 213,
+          "error": 14
+        },
+        {
+          "mean": 130,
+          "error": 16
+        },
+        {
+          "mean": 155,
+          "error": 21
+        }
+      ]
+    }
+  ]
+}
