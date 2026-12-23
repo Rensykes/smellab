@@ -1,7 +1,7 @@
 ---
 /** Apertura: si tappa il naso e le jelly bean perdono il sapore. */
 import Button from '@components/ui/Button.astro';
-import CellFace from '@components/ui/CellFace.astro';
+import NoseShape from '@components/ui/NoseShape.astro';
 import texts from '@content/texts/jelly-beans.json';
 import { localize, type Lang } from '@i18n';
 
@@ -32,20 +32,7 @@ const { pinch: text } = localize(texts, Astro.props.lang);
     </div>
     <svg id="nose-drawing" viewBox="0 0 300 330" aria-hidden="true">
       <g class="nose">
-        <path
-          d="M118 22C104 96 82 142 46 200C18 246 42 296 92 290C112 312 188 312 208 290C258 296 282 246 254 200C218 142 196 96 182 22Z"
-          fill="#ffc9a3"
-        ></path>
-        <path
-          d="M182 22C196 96 218 142 254 200C282 246 258 296 208 290C196 304 172 308 150 307C214 270 214 160 158 22Z"
-          fill="#f5a884"
-        ></path>
-        <path class="shine" d="M130 50C122 100 112 138 92 176"></path>
-        <ellipse cx="104" cy="272" rx="25" ry="14" fill="#7d2b4e"></ellipse>
-        <ellipse cx="196" cy="272" rx="25" ry="14" fill="#7d2b4e"></ellipse>
-        <g transform="translate(150 180)">
-          <CellFace scale={2.1} />
-        </g>
+        <NoseShape />
       </g>
       <g class="peg">
         <path d="M20 236H150V268H34Q20 268 20 252Z" fill="#ffd34d"></path>
@@ -139,13 +126,6 @@ const { pinch: text } = localize(texts, Astro.props.lang);
     width: min(100%, 290px);
     overflow: visible;
     cursor: pointer;
-  }
-  .shine {
-    fill: none;
-    stroke: #fff;
-    stroke-opacity: 0.65;
-    stroke-width: 13;
-    stroke-linecap: round;
   }
   .nose,
   .peg {

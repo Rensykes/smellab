@@ -1,0 +1,109 @@
+---
+/** Dopo il viaggio: un assaggio delle altre pagine del sito. */
+import ExperimentCards from '@components/experiments/ExperimentCards.astro';
+import PaperCards from '@components/research/PaperCards.astro';
+import AstroCell from '@components/ui/AstroCell.astro';
+import Button from '@components/ui/Button.astro';
+import people from '@content/data/team.json';
+import experiments from '@content/texts/experiments.json';
+import home from '@content/texts/home.json';
+import tabulaRasa from '@content/texts/tabula-rasa.json';
+import team from '@content/texts/team.json';
+import { localize, pageUrl, type Lang } from '@i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const text = localize(home, lang);
+const events = localize(tabulaRasa, lang);
+---
+
+<section class="section">
+  <div class="wrap">
+    <h2>{localize(experiments, lang).title}</h2>
+    <ExperimentCards lang={lang} />
+  </div>
+</section>
+
+<section class="section findings">
+  <div class="wrap">
+    <h2>{text.findings.title}</h2>
+    <PaperCards lang={lang} />
+    <Button href={pageUrl(lang, 'research')}>{text.findings.more}</Button>
+  </div>
+</section>
+
+<section class="section team">
+  <div class="wrap">
+    <h2>{localize(team, lang).title}</h2>
+    <p class="lead">{text.team.lead}</p>
+    <ul>
+      {people.map(({ name, color, tipColor }, index) => (
+        <li>
+          <AstroCell
+            color={color}
+            tipColor={tipColor}
+            seed={index + 3}
+            arms={7 + (index % 3)}
+            blinkDelay={-index * 0.83}
+          />
+          {name}
+        </li>
+      ))}
+    </ul>
+    <Button href={pageUrl(lang, 'team')}>{text.team.more}</Button>
+  </div>
+</section>
+
+<section class="section events">
+  <div class="wrap section-head">
+    <h2>{events.title}</h2>
+    <div>
+      <p class="lead">{events.lead}</p>
+      <Button href={pageUrl(lang, 'tabula-rasa')}>{text.events}</Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .findings {
+    background: var(--cream);
+  }
+  .findings :global(.button) {
+    margin-top: 32px;
+  }
+
+  .team {
+    background: var(--lilac);
+  }
+  .team .lead {
+    margin-top: 12px;
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 24px 18px;
+    margin-block: 30px 36px;
+  }
+  li {
+    font: 700 18px/1.2 var(--font-title);
+    text-align: center;
+  }
+
+  .events {
+    background: var(--peach);
+  }
+  .events :global(.button) {
+    margin-top: 24px;
+  }
+  @media (max-width: 860px) {
+    ul {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    li {
+      font-size: 16px;
+    }
+  }
+</style>

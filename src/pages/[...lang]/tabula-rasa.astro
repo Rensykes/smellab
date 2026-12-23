@@ -1,0 +1,20 @@
+---
+import TabulaRasa from '@components/lab/TabulaRasa.astro';
+import texts from '@content/texts/tabula-rasa.json';
+import { languagePaths, localize } from '@i18n';
+import BaseLayout from '@layouts/BaseLayout.astro';
+
+export const getStaticPaths = languagePaths;
+const { lang } = Astro.props;
+const text = localize(texts, lang);
+---
+
+<BaseLayout
+  lang={lang}
+  page="tabula-rasa"
+  title={`${text.title}, Smellab`}
+  description={text.lead}
+  themeColor="#ffcf9f"
+>
+  <TabulaRasa lang={lang} />
+</BaseLayout>

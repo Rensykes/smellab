@@ -1,0 +1,84 @@
+---
+/** Le schede che portano agli esperimenti. */
+import texts from '@content/texts/experiments.json';
+import { localize, pageUrl, type Lang } from '@i18n';
+import ExperimentDrawing from './ExperimentDrawing.astro';
+
+interface Props {
+  lang: Lang;
+  /** Pagina da non mostrare: quella in cui ci si trova. */
+  except?: string;
+  /** Livello dei titoli, secondo il titolo che c'è sopra le schede. */
+  heading?: 'h2' | 'h3';
+}
+
+const { lang, except, heading: Heading = 'h3' } = Astro.props;
+const items = localize(texts, lang).items.filter(({ page }) => page !== except);
+---
+
+<ul>
+  {items.map(({ page, drawing, background, title, text }) => (
+    <li class={drawing} style={`background: ${background}`}>
+      <div class="drawing">
+        <ExperimentDrawing name={drawing} />
+      </div>
+      <Heading class="title">
+        <a href={pageUrl(lang, page)}>{title}</a>
+      </Heading>
+      <p>{text}</p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    gap: 20px;
+    margin-top: 38px;
+  }
+  li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 30px;
+    border-radius: 36px;
+    transition: transform 0.3s var(--bounce);
+  }
+  li:hover {
+    transform: rotate(-1.2deg) scale(1.015);
+  }
+  :global(.calm) li {
+    transition: none;
+  }
+  .tissue {
+    color: #fff;
+  }
+  .drawing {
+    height: 240px;
+    margin-bottom: 14px;
+  }
+  .title {
+    font-size: clamp(25px, 2.4vw, 32px);
+  }
+  a {
+    text-decoration: none;
+  }
+  /* Tutta la scheda porta all'esperimento. */
+  a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 36px;
+  }
+  @media (max-width: 860px) {
+    ul {
+      grid-auto-flow: row;
+    }
+    .drawing {
+      height: 190px;
+    }
+  }
+</style>

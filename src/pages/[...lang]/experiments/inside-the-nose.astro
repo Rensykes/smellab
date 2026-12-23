@@ -1,0 +1,25 @@
+---
+import Epithelium from '@components/experiments/Epithelium.astro';
+import OtherExperiments from '@components/experiments/OtherExperiments.astro';
+import texts from '@content/texts/epithelium.json';
+import { languagePaths, localize } from '@i18n';
+import BaseLayout from '@layouts/BaseLayout.astro';
+
+export const getStaticPaths = languagePaths;
+const { lang } = Astro.props;
+const text = localize(texts, lang);
+const page = 'experiments/inside-the-nose';
+---
+
+<BaseLayout
+  lang={lang}
+  page={page}
+  section="experiments"
+  navTone="light"
+  title={`${text.title}, Smellab`}
+  description={text.lead}
+  themeColor="#4a2796"
+>
+  <Epithelium lang={lang} />
+  <OtherExperiments lang={lang} current={page} />
+</BaseLayout>

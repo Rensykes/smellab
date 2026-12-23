@@ -1,0 +1,69 @@
+---
+import CellCountChart from '@components/research/CellCountChart.astro';
+import Button from '@components/ui/Button.astro';
+import { links } from '@content/links';
+import texts from '@content/texts/papers.json';
+import { languagePaths, localize, pageUrl } from '@i18n';
+import PaperLayout from '@layouts/PaperLayout.astro';
+import { Image } from 'astro:assets';
+import tissuePhoto from '../../../assets/images/aqp4-tissue.jpg';
+
+export const getStaticPaths = languagePaths;
+const { lang } = Astro.props;
+const { aqp4: text } = localize(texts, lang);
+---
+
+<PaperLayout lang={lang} id="aqp4">
+  <div class="evidence">
+    <div class="counts">
+      <CellCountChart lang={lang} title={text.chartTitle} />
+      <Button href={pageUrl(lang, 'experiments/inside-the-nose')}>{text.more}</Button>
+    </div>
+    <figure>
+      <Image
+        src={tissuePhoto}
+        alt={text.photoAlt}
+        widths={[460, 920]}
+        sizes="(max-width: 860px) 92vw, 560px"
+      />
+      <figcaption>
+        {text.photoCaption}
+        <small>
+          <a href={links.papers.aqp4}>{text.photoCredit}</a>
+          <a href={links.ccBy}>CC BY 4.0</a>
+        </small>
+      </figcaption>
+    </figure>
+  </div>
+</PaperLayout>
+
+<style>
+  .evidence {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px clamp(28px, 6vw, 90px);
+  }
+  .counts {
+    display: grid;
+    gap: 34px;
+    align-content: start;
+  }
+  figure :global(img) {
+    width: 100%;
+    border-radius: 22px;
+  }
+  figcaption {
+    max-width: 58ch;
+    margin-top: 16px;
+  }
+  small {
+    display: block;
+    margin-top: 6px;
+    font-size: 14px;
+  }
+  @media (max-width: 860px) {
+    .evidence {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

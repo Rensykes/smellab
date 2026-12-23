@@ -1,0 +1,55 @@
+{
+  "title": {
+    "en": "Three ways to play with smell",
+    "it": "Tre modi per giocare con l’olfatto"
+  },
+  "lead": {
+    "en": "No lab coat needed. Each one comes from something we study or tell at our events.",
+    "it": "Non serve il camice. Ognuno nasce da qualcosa che studiamo o raccontiamo ai nostri eventi."
+  },
+  "others": {
+    "en": "Try another one",
+    "it": "Provane un altro"
+  },
+  "items": [
+    {
+      "page": "experiments/inside-the-nose",
+      "drawing": "tissue",
+      "background": "#5a34b0",
+      "title": {
+        "en": "Inside the nose",
+        "it": "Dentro il naso"
+      },
+      "text": {
+        "en": "Meet the cells that catch smells, then see what happens when one thing changes.",
+        "it": "Conosci le cellule che catturano gli odori e guarda che cosa succede se cambia una cosa sola."
+      }
+    },
+    {
+      "page": "experiments/hidden-cookie",
+      "drawing": "cookie",
+      "background": "#ffc56b",
+      "title": {
+        "en": "The hidden cookie",
+        "it": "Il biscotto nascosto"
+      },
+      "text": {
+        "en": "Be a mouse for a minute and follow your nose to the cookie.",
+        "it": "Fai il topo per un minuto e segui il naso fino al biscotto."
+      }
+    },
+    {
+      "page": "experiments/jelly-beans",
+      "drawing": "nose",
+      "background": "#ff9dbb",
+      "title": {
+        "en": "Jelly bean lab",
+        "it": "Il laboratorio delle jelly bean"
+      },
+      "text": {
+        "en": "Pinch a nose and watch the flavors disappear.",
+        "it": "Tappa un naso e guarda sparire i sapori."
+      }
+    }
+  ]
+}

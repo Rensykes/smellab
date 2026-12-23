@@ -106,6 +106,13 @@ canvas {
 .section {
   padding-block: clamp(64px, 8vw, 116px);
 }
+/* Prima sezione delle pagine interne: lascia posto al menu e ha un titolo più piccolo della home. */
+.page-top {
+  padding-top: clamp(116px, 11vw, 158px);
+}
+.page-top h1 {
+  font-size: clamp(38px, 4.8vw, 66px);
+}
 .lead {
   font-size: 20px;
   line-height: 1.5;

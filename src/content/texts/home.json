@@ -1,0 +1,26 @@
+{
+  "findings": {
+    "title": {
+      "en": "What we found so far",
+      "it": "Che cosa abbiamo scoperto finora"
+    },
+    "more": {
+      "en": "See what we work on",
+      "it": "Scopri che cosa studiamo"
+    }
+  },
+  "team": {
+    "lead": {
+      "en": "The people behind the astrocytes.",
+      "it": "Le persone dietro agli astrociti."
+    },
+    "more": {
+      "en": "Meet the team",
+      "it": "Conosci il gruppo"
+    }
+  },
+  "events": {
+    "en": "See the events",
+    "it": "Guarda gli eventi"
+  }
+}

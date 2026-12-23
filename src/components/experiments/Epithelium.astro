@@ -49,9 +49,9 @@ function barsFor(nose: string): Bar[] {
 }
 ---
 
-<section class="section epithelium" id="nose" data-scene>
+<section class="section page-top epithelium" data-scene>
   <div class="wrap section-head">
-    <h2>{text.title}</h2>
+    <h1>{text.title}</h1>
     <p class="lead">{text.lead}</p>
   </div>
   <div class="wrap noses" role="group" aria-label={text.chooseNose}>
@@ -69,7 +69,7 @@ function barsFor(nose: string): Bar[] {
 
   <div class="wrap details">
     <div>
-      <h3>{text.whoLivesHere}</h3>
+      <h2>{text.whoLivesHere}</h2>
       <div class="cells" role="group" aria-label={text.whoLivesHere}>
         {text.cells.map(({ id, name }, index) => (
           <button data-cell={id} aria-pressed={index === 0 ? 'true' : 'false'}>
@@ -80,7 +80,7 @@ function barsFor(nose: string): Bar[] {
       <div class="cell-cards" aria-live="polite">
         {text.cells.map((cell, index) => (
           <div data-cell-card={cell.id} hidden={index > 0}>
-            <h4>{cell.nickname}</h4>
+            <h3>{cell.nickname}</h3>
             <p>{cell.text}</p>
           </div>
         ))}
@@ -90,7 +90,7 @@ function barsFor(nose: string): Bar[] {
     <div aria-live="polite">
       {text.noses.map((nose, index) => (
         <div class="nose-card" data-nose-card={nose.id} hidden={index > 0}>
-          <h3>{nose.title}</h3>
+          <h2>{nose.title}</h2>
           <p>{nose.text}</p>
           <dl>
             {barsFor(nose.id).map(({ name, value, percent }) => (
@@ -100,14 +100,14 @@ function barsFor(nose: string): Bar[] {
               </div>
             ))}
           </dl>
-          <h4>{text.cookieTest}</h4>
+          <h3>{text.cookieTest}</h3>
           <p>{nose.behaviour}</p>
         </div>
       ))}
     </div>
 
     <div>
-      <h3>{text.trace}</h3>
+      <h2>{text.trace}</h2>
       <svg id="odor-trace" viewBox="0 0 320 150" aria-hidden="true">
         <path class="baseline" d="M0 24H320"></path>
         <path class="healthy"></path>
@@ -264,10 +264,11 @@ function barsFor(nose: string): Bar[] {
     gap: clamp(24px, 4vw, 56px);
     margin-top: 26px;
   }
-  h3 {
+  h2 {
     margin-bottom: 14px;
+    font-size: 25px;
   }
-  h4 {
+  h3 {
     color: var(--sun);
     font-size: 21px;
   }
@@ -282,7 +283,7 @@ function barsFor(nose: string): Bar[] {
     display: grid;
     gap: 14px;
   }
-  .nose-card h3 {
+  .nose-card h2 {
     margin: 0;
   }
 

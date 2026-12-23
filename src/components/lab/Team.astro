@@ -14,9 +14,9 @@ const { lang } = Astro.props;
 const text = localize(texts, lang);
 ---
 
-<section class="section team" id="team">
+<section class="section page-top team">
   <div class="wrap">
-    <h2>{text.title}</h2>
+    <h1>{text.title}</h1>
     <ul>
       {localize(people, lang).map((person, index) => (
         <li>
@@ -29,7 +29,7 @@ const text = localize(texts, lang);
               blinkDelay={-index * 0.83}
             />
           </div>
-          <h3>{person.name}</h3>
+          <h2>{person.name}</h2>
           <small>{person.role}</small>
           <p>{person.topic}</p>
         </li>
@@ -37,7 +37,7 @@ const text = localize(texts, lang);
     </ul>
     <div class="join">
       <div>
-        <h3>{text.join.title}</h3>
+        <h2>{text.join.title}</h2>
         <p>{text.join.text}</p>
       </div>
       <Button href={`mailto:${links.labEmail}`}>{text.join.cta}</Button>
@@ -54,6 +54,9 @@ const text = localize(texts, lang);
     grid-template-columns: repeat(3, 1fr);
     gap: 44px 32px;
     margin-top: 40px;
+  }
+  h2 {
+    font-size: 25px;
   }
   li {
     text-align: center;
@@ -106,7 +109,7 @@ const text = localize(texts, lang);
     .cell {
       width: 130px;
     }
-    h3 {
+    h2 {
       font-size: 21px;
     }
     .join {

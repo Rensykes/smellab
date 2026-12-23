@@ -1,0 +1,20 @@
+---
+import Team from '@components/lab/Team.astro';
+import texts from '@content/texts/team.json';
+import { languagePaths, localize } from '@i18n';
+import BaseLayout from '@layouts/BaseLayout.astro';
+
+export const getStaticPaths = languagePaths;
+const { lang } = Astro.props;
+const text = localize(texts, lang);
+---
+
+<BaseLayout
+  lang={lang}
+  page="team"
+  title={`${text.title}, Smellab`}
+  description={text.join.text}
+  themeColor="#efe3ff"
+>
+  <Team lang={lang} />
+</BaseLayout>

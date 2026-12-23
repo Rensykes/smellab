@@ -17,28 +17,12 @@
   },
   "navigation": {
     "research": {
-      "en": "What we work on",
-      "it": "Cosa studiamo"
+      "en": "Research",
+      "it": "Ricerca"
     },
-    "nose": {
-      "en": "Inside the nose",
-      "it": "Dentro il naso"
-    },
-    "game": {
-      "en": "Play",
-      "it": "Gioca"
-    },
-    "papers": {
-      "en": "Papers",
-      "it": "Articoli"
-    },
-    "npc1": {
-      "en": "NPC1",
-      "it": "NPC1"
-    },
-    "jellyBeans": {
-      "en": "Jelly beans",
-      "it": "Jelly bean"
+    "experiments": {
+      "en": "Experiments",
+      "it": "Esperimenti"
     },
     "team": {
       "en": "Team",
@@ -67,12 +51,18 @@
     "en": "Department of Translational Biomedicine and Neuroscience, Policlinico of Bari, Piazza Giulio Cesare 11, 70124 Bari, Italy",
     "it": "Dipartimento di Biomedicina Traslazionale e Neuroscienze, Policlinico di Bari, Piazza Giulio Cesare 11, 70124 Bari"
   },
-  "backHome": {
-    "en": "Back to the home page",
-    "it": "Torna alla pagina iniziale"
-  },
   "draft": {
     "en": "Draft: this text is waiting for review by the research team.",
     "it": "Bozza: questo testo aspetta la revisione del gruppo di ricerca."
+  },
+  "backTo": {
+    "home": {
+      "en": "Back to the home page",
+      "it": "Torna alla pagina iniziale"
+    },
+    "research": {
+      "en": "All our research",
+      "it": "Tutta la ricerca"
+    }
   }
 }

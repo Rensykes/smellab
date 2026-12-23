@@ -10,6 +10,10 @@ interface Props {
   lang: Lang;
   /** Nome della pagina senza lingua, vuoto per la home. */
   page?: string;
+  /** Voce del menu a cui appartiene la pagina, se non è la pagina stessa. */
+  section?: string;
+  /** Colore del menu: 'light' sopra uno sfondo scuro. */
+  navTone?: 'dark' | 'light';
   title?: string;
   description?: string;
   themeColor?: string;
@@ -17,7 +21,7 @@ interface Props {
   hidden?: boolean;
 }
 
-const { lang, page = '', themeColor = '#ffc793', hidden = false } = Astro.props;
+const { lang, page = '', section = page, navTone, themeColor = '#ffc793', hidden = false } = Astro.props;
 const text = localize(common, lang);
 const { title = text.title, description = text.description } = Astro.props;
 const absolute = (path: string) => new URL(path, Astro.site).href;
@@ -58,7 +62,7 @@ const absolute = (path: string) => new URL(path, Astro.site).href;
     <a class="skip" href="#main">
       {text.skipToContent}
     </a>
-    <SiteNav lang={lang} page={page} />
+    <SiteNav lang={lang} page={page} section={section} tone={navTone} />
     <main id="main">
       <slot />
     </main>

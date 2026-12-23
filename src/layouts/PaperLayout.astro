@@ -1,0 +1,73 @@
+---
+/** Pagina di un articolo: titolo, tre risposte e poi le figure, che arrivano dallo slot. */
+import Button from '@components/ui/Button.astro';
+import PaperSummary from '@components/research/PaperSummary.astro';
+import { papers, type PaperId } from '@content/papers';
+import common from '@content/texts/common.json';
+import texts from '@content/texts/papers.json';
+import { localize, pageUrl, type Lang } from '@i18n';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  lang: Lang;
+  id: PaperId;
+}
+
+const { lang, id } = Astro.props;
+const text = localize(texts, lang);
+const paper = text[id];
+const { page, citation, href, color } = papers.find((candidate) => candidate.id === id)!;
+---
+
+<BaseLayout
+  lang={lang}
+  page={page}
+  section="research"
+  title={`${paper.title}, Smellab`}
+  description={paper.finding}
+  themeColor={color}
+>
+  <article>
+    <header class="section page-top" style={`background: ${color}`}>
+      <div class="wrap">
+        <h1>{paper.title}</h1>
+        <p class="source">
+          <Button href={href}>{text.read}</Button>
+          <span>{citation}</span>
+        </p>
+      </div>
+    </header>
+    <div class="wrap body">
+      <PaperSummary lang={lang} paper={paper} />
+      <slot />
+      <p class="back">
+        <a href={pageUrl(lang, 'research')}>{localize(common, lang).backTo.research}</a>
+      </p>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  header {
+    padding-bottom: clamp(44px, 5vw, 70px);
+  }
+  h1 {
+    max-width: 17em;
+  }
+  .source {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 22px;
+    align-items: center;
+    margin-top: 28px;
+    font-weight: 700;
+  }
+  .body {
+    display: grid;
+    gap: clamp(48px, 6vw, 80px);
+    padding-block: clamp(48px, 6vw, 80px);
+  }
+  .back {
+    font-weight: 800;
+  }
+</style>

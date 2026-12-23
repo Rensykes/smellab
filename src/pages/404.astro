@@ -18,7 +18,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
         <section lang={lang}>
           <h1>{text.title}</h1>
           <p class="lead">{text.text}</p>
-          <a href={pageUrl(lang)}>{localize(common, lang).backHome}</a>
+          <a href={pageUrl(lang)}>{localize(common, lang).backTo.home}</a>
         </section>
       );
     })}

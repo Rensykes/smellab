@@ -12,10 +12,10 @@ const { lang } = Astro.props;
 const text = localize(texts, lang);
 ---
 
-<section class="section game" id="game" data-scene>
+<section class="section page-top game" data-scene>
   <div class="wrap">
     <div class="section-head">
-      <h2>{text.title}</h2>
+      <h1>{text.title}</h1>
       <div>
         <p class="lead">{text.lead}</p>
         <p>{text.howTo}</p>

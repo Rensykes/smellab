@@ -13,10 +13,10 @@ const { lang } = Astro.props;
 const text = localize(texts, lang);
 ---
 
-<section class="section tabula-rasa" id="tabula-rasa">
+<section class="section page-top tabula-rasa">
   <div class="wrap columns">
     <div>
-      <h2>{text.title}</h2>
+      <h1>{text.title}</h1>
       <p class="lead">{text.lead}</p>
       <p class="try">{text.tryAtHome}</p>
       <ol>
@@ -24,10 +24,10 @@ const text = localize(texts, lang);
           <li>{step}</li>
         ))}
       </ol>
-      <Button href={pageUrl(lang, 'jelly-beans')}>{text.tryOnline}</Button>
+      <Button href={pageUrl(lang, 'experiments/jelly-beans')}>{text.tryOnline}</Button>
     </div>
     <div>
-      <h3>{text.season}</h3>
+      <h2>{text.season}</h2>
       <ul>
         {localize(events, lang).map((event) => (
           <li>
@@ -55,6 +55,9 @@ const text = localize(texts, lang);
   }
   .lead {
     margin-top: 18px;
+  }
+  h2 {
+    font-size: 25px;
   }
   .try {
     margin-top: 28px;

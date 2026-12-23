@@ -1,5 +1,5 @@
 ---
-/** Rimanda alle sezioni della home su gruppo ed eventi. */
+/** Rimanda alle pagine su gruppo ed eventi. */
 import Button from '@components/ui/Button.astro';
 import texts from '@content/texts/jelly-beans.json';
 import { localize, pageUrl, type Lang } from '@i18n';
@@ -17,8 +17,8 @@ const { more: text } = localize(texts, lang);
     <h2>{text.title}</h2>
     <p class="lead">{text.text}</p>
     <div class="links">
-      <Button href={pageUrl(lang, '', 'tabula-rasa')}>{text.events}</Button>
-      <Button href={pageUrl(lang, '', 'team')}>{text.team}</Button>
+      <Button href={pageUrl(lang, 'tabula-rasa')}>{text.events}</Button>
+      <Button href={pageUrl(lang, 'team')}>{text.team}</Button>
     </div>
   </div>
 </section>

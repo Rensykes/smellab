@@ -1,18 +1,19 @@
 ---
 import AstroCell from '@components/ui/AstroCell.astro';
-import texts from '@content/texts/jelly-beans.json';
+import texts from '@content/texts/research.json';
 import { localize, type Lang } from '@i18n';
 
 interface Props {
   lang: Lang;
 }
 
-const { research: text } = localize(texts, Astro.props.lang);
+const text = localize(texts, Astro.props.lang);
 ---
 
-<section class="section">
+<section class="section page-top">
   <div class="wrap">
-    <h2>{text.title}</h2>
+    <h1>{text.title}</h1>
+    <p class="lead">{text.lead}</p>
     <ul>
       {text.topics.map((topic, index) => (
         <li style={`background: ${topic.background}`}>
@@ -25,7 +26,7 @@ const { research: text } = localize(texts, Astro.props.lang);
               blinkDelay={-index * 0.83}
             />
           </div>
-          <h3>{topic.title}</h3>
+          <h2>{topic.title}</h2>
           <p>{topic.text}</p>
         </li>
       ))}
@@ -36,6 +37,12 @@ const { research: text } = localize(texts, Astro.props.lang);
 <style>
   section {
     background: #a5ecd0;
+  }
+  .lead {
+    margin-top: 16px;
+  }
+  h2 {
+    font-size: 25px;
   }
   ul {
     display: grid;

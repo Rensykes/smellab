@@ -1,0 +1,20 @@
+---
+/** Chiude ogni esperimento con l'invito a provare gli altri. */
+import texts from '@content/texts/experiments.json';
+import { localize, type Lang } from '@i18n';
+import ExperimentCards from './ExperimentCards.astro';
+
+interface Props {
+  lang: Lang;
+  current: string;
+}
+
+const { lang, current } = Astro.props;
+---
+
+<section class="section">
+  <div class="wrap">
+    <h2>{localize(texts, lang).others}</h2>
+    <ExperimentCards lang={lang} except={current} />
+  </div>
+</section>

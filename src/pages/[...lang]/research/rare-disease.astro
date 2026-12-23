@@ -1,0 +1,26 @@
+---
+import Button from '@components/ui/Button.astro';
+import SmellTimeline from '@components/ui/SmellTimeline.astro';
+import texts from '@content/texts/papers.json';
+import { languagePaths, localize, pageUrl } from '@i18n';
+import PaperLayout from '@layouts/PaperLayout.astro';
+
+export const getStaticPaths = languagePaths;
+const { lang } = Astro.props;
+const { npc1: text } = localize(texts, lang);
+---
+
+<PaperLayout lang={lang} id="npc1">
+  <div class="evidence">
+    <SmellTimeline lang={lang} />
+    <Button href={pageUrl(lang, 'npc1')}>{text.more}</Button>
+  </div>
+</PaperLayout>
+
+<style>
+  .evidence {
+    display: grid;
+    gap: 34px;
+    max-width: 760px;
+  }
+</style>

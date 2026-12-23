@@ -55,6 +55,10 @@
     "photoCredit": {
       "en": "Figure 1 from Lobraico et al., Glia 2025. Resized.",
       "it": "Figura 1 da Lobraico et al., Glia 2025. Ridimensionata."
+    },
+    "more": {
+      "en": "See these cells in 3D",
+      "it": "Guarda queste cellule in 3D"
     }
   },
   "npc1": {
@@ -78,5 +82,9 @@
       "en": "More about NPC1",
       "it": "Approfondisci NPC1"
     }
+  },
+  "openPaper": {
+    "en": "Read it in a minute",
+    "it": "Leggilo in un minuto"
   }
 }

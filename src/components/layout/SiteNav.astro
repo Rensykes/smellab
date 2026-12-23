@@ -7,22 +7,24 @@ import { LANGUAGE_NAMES, localize, otherLanguage, pageUrl, type Lang } from '@i1
 interface Props {
   lang: Lang;
   page: string;
+  section: string;
+  tone?: 'dark' | 'light';
 }
 
-const { lang, page } = Astro.props;
+const { lang, page, section, tone = 'dark' } = Astro.props;
 const text = localize(common, lang);
 const other = otherLanguage(lang);
 const items = navigation.map((item) => ({
   label: text.navigation[item.label],
-  href: pageUrl(lang, item.page, item.section),
-  current: item.page && item.page === page ? ('page' as const) : undefined,
+  href: pageUrl(lang, item.page),
+  current: item.page === page ? ('page' as const) : item.page === section,
 }));
 ---
 
-<nav>
+<nav class={tone}>
   <div class="wrap bar">
     <a href={pageUrl(lang)} aria-label="Smellab">
-      <Logo />
+      {tone === 'light' ? <Logo color="#ffb070" secondColor="#c9b3f7" /> : <Logo />}
     </a>
     <div class="links">
       {items.map(({ label, href, current }) => (
@@ -66,6 +68,10 @@ const items = navigation.map((item) => ({
     inset: 0 0 auto;
     z-index: 6;
   }
+  .light {
+    --focus: #fff;
+    color: #fff;
+  }
   .bar {
     display: flex;
     align-items: center;
@@ -78,13 +84,13 @@ const items = navigation.map((item) => ({
   }
   .links a:hover,
   .language:hover,
-  [aria-current] {
+  [aria-current]:not([aria-current='false']) {
     text-decoration: underline;
     text-decoration-thickness: 2px;
   }
   .links {
     display: flex;
-    gap: 22px;
+    gap: 30px;
     margin-left: auto;
   }
   .language {
@@ -123,9 +129,10 @@ const items = navigation.map((item) => ({
     box-shadow: 0 18px 40px #3a1c4d40;
   }
   .menu div a {
+    color: var(--ink);
     padding: 11px 16px;
   }
-  @media (max-width: 1180px) {
+  @media (max-width: 780px) {
     .links {
       display: none;
     }

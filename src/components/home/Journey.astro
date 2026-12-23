@@ -2,13 +2,14 @@
 /** Il viaggio di un odore: il 3D resta fermo mentre i testi delle cinque tappe scorrono. */
 import Button from '@components/ui/Button.astro';
 import texts from '@content/texts/journey.json';
-import { localize, type Lang } from '@i18n';
+import { localize, pageUrl, type Lang } from '@i18n';
 
 interface Props {
   lang: Lang;
 }
 
-const text = localize(texts, Astro.props.lang);
+const { lang } = Astro.props;
+const text = localize(texts, lang);
 ---
 
 <section class="journey" id="journey" data-scene>
@@ -27,7 +28,7 @@ const text = localize(texts, Astro.props.lang);
           <h2>{stop.title}</h2>
           <p class="lead">{stop.text}</p>
           {stop.fact && <p class="fact">{stop.fact}</p>}
-          {stop.cta && <Button href="#nose">{stop.cta}</Button>}
+          {stop.cta && <Button href={pageUrl(lang, 'experiments/inside-the-nose')}>{stop.cta}</Button>}
         </div>
       </div>
     ))}

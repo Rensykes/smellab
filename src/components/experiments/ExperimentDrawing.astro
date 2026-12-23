@@ -1,0 +1,112 @@
+---
+/** I disegni che presentano i tre esperimenti. */
+import CellFace from '@components/ui/CellFace.astro';
+import NoseShape from '@components/ui/NoseShape.astro';
+
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+const supportingCells = [70, 230];
+const basalCells = [22, 106, 194, 278];
+const chocolate = [
+  [-46, -34],
+  [-6, -58],
+  [40, -42],
+  [58, 4],
+  [-60, 16],
+  [32, 48],
+  [-22, 52],
+];
+---
+
+{name === 'tissue' && (
+  <svg viewBox="0 0 300 260" aria-hidden="true">
+    {supportingCells.map((x) => (
+      <g transform={`translate(${x} 0)`}>
+        <path class="hair" stroke="#ffd9a0" d="M-26 50V30M-13 48V24M0 48V22M13 48V24M26 50V30" />
+        <path
+          d="M-38 62Q-38 46 0 46T38 62C38 130 18 160 14 214Q0 228-14 214C-18 160-38 130-38 62Z"
+          fill="#ffb350"
+        />
+        <g transform="translate(0 92)">
+          <CellFace scale={1.3} blinkDelay={-x / 60} />
+        </g>
+      </g>
+    ))}
+    <path
+      class="hair"
+      stroke="#cdb8ff"
+      d="M150 62C146 36 126 26 104 28M150 62C148 32 136 14 118 8M150 62V6M150 62C152 32 164 14 182 8M150 62C154 36 174 26 196 28"
+    />
+    <path
+      d="M150 58C156 84 160 92 172 108C196 138 176 170 154 170L152 236H148L146 170C124 170 104 138 128 108C140 92 144 84 150 58Z"
+      fill="#a98bf5"
+    />
+    <g transform="translate(150 132)">
+      <CellFace scale={1.3} />
+    </g>
+    {basalCells.map((x) => (
+      <circle cx={x} cy="240" r="24" fill="#ff8fae" />
+    ))}
+  </svg>
+)}
+
+{name === 'cookie' && (
+  <svg viewBox="0 0 300 260" aria-hidden="true">
+    <path
+      class="smell"
+      d="M96 72C82 56 110 44 96 24M150 58C136 42 164 30 150 10M204 72C190 56 218 44 204 24"
+    />
+    <g transform="translate(150 160)">
+      <circle r="86" fill="#c97f3c" />
+      <circle cx="-5" cy="-6" r="77" fill="#dd9850" />
+      {chocolate.map(([x, y]) => (
+        <circle cx={x} cy={y} r="10" fill="#5b2f1b" />
+      ))}
+      <CellFace scale={1.7} />
+    </g>
+    <path
+      d="M4 224Q22 194 46 210T96 206T150 212T204 204T256 210T296 224Q290 258 238 258H62Q10 258 4 224Z"
+      fill="#fff0cf"
+    />
+    <path class="straw" d="M40 230l20-7M84 236l20 8M138 232l24-6M190 240l22-8M240 228l20 7" />
+  </svg>
+)}
+
+{name === 'nose' && (
+  <svg viewBox="-40 0 380 330" aria-hidden="true">
+    <path class="bean" stroke="#35c27a" d="M-6 92q16 14 34 4" />
+    <path class="bean" stroke="#ffd21f" d="M276 70q16-14 32 0" />
+    <path class="bean" stroke="#8b4fe0" d="M282 170q18 10 28 28" />
+    <path class="bean" stroke="#2fa4ef" d="M-12 196q8-18 26-20" />
+    <NoseShape />
+  </svg>
+)}
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  path[class] {
+    fill: none;
+    stroke-linecap: round;
+  }
+  .hair {
+    stroke-width: 5;
+  }
+  .smell {
+    stroke: #b8325a;
+    stroke-width: 7;
+  }
+  .straw {
+    stroke: #e0b060;
+    stroke-width: 6;
+  }
+  .bean {
+    stroke-width: 30;
+  }
+</style>

@@ -10,6 +10,8 @@ const pages = defineCollection({
     pageTitle: z.string(),
     description: z.string(),
     lead: z.string(),
+    /** Voce del menu sotto cui sta la pagina. */
+    section: z.enum(['research']).optional(),
     draft: z.boolean().default(false),
   }),
 });

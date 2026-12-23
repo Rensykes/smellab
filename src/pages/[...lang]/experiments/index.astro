@@ -1,0 +1,32 @@
+---
+import ExperimentCards from '@components/experiments/ExperimentCards.astro';
+import texts from '@content/texts/experiments.json';
+import { languagePaths, localize } from '@i18n';
+import BaseLayout from '@layouts/BaseLayout.astro';
+
+export const getStaticPaths = languagePaths;
+const { lang } = Astro.props;
+const text = localize(texts, lang);
+---
+
+<BaseLayout
+  lang={lang}
+  page="experiments"
+  title={`${text.title}, Smellab`}
+  description={text.lead}
+  themeColor="#fff1e0"
+>
+  <section class="section page-top">
+    <div class="wrap">
+      <h1>{text.title}</h1>
+      <p class="lead">{text.lead}</p>
+      <ExperimentCards lang={lang} heading="h2" />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lead {
+    margin-top: 16px;
+  }
+</style>

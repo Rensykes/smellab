@@ -1,0 +1,24 @@
+---
+import CookieGame from '@components/experiments/CookieGame.astro';
+import OtherExperiments from '@components/experiments/OtherExperiments.astro';
+import texts from '@content/texts/cookie-game.json';
+import { languagePaths, localize } from '@i18n';
+import BaseLayout from '@layouts/BaseLayout.astro';
+
+export const getStaticPaths = languagePaths;
+const { lang } = Astro.props;
+const text = localize(texts, lang);
+const page = 'experiments/hidden-cookie';
+---
+
+<BaseLayout
+  lang={lang}
+  page={page}
+  section="experiments"
+  title={`${text.title}, Smellab`}
+  description={text.lead}
+  themeColor="#ffd9a8"
+>
+  <CookieGame lang={lang} />
+  <OtherExperiments lang={lang} current={page} />
+</BaseLayout>

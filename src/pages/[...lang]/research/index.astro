@@ -1,0 +1,40 @@
+---
+import PaperCards from '@components/research/PaperCards.astro';
+import ResearchTopics from '@components/research/ResearchTopics.astro';
+import { links } from '@content/links';
+import papers from '@content/texts/papers.json';
+import research from '@content/texts/research.json';
+import { languagePaths, localize } from '@i18n';
+import BaseLayout from '@layouts/BaseLayout.astro';
+
+export const getStaticPaths = languagePaths;
+const { lang } = Astro.props;
+const text = localize(research, lang);
+const { title, allPublications } = localize(papers, lang);
+---
+
+<BaseLayout
+  lang={lang}
+  page="research"
+  title={`${text.title}, Smellab`}
+  description={text.description}
+  themeColor="#a5ecd0"
+>
+  <ResearchTopics lang={lang} />
+  <section class="section">
+    <div class="wrap">
+      <h2>{title}</h2>
+      <PaperCards lang={lang} />
+      <p>
+        <a href={links.allPublications}>{allPublications}</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  p {
+    margin-top: 28px;
+    font-weight: 800;
+  }
+</style>
